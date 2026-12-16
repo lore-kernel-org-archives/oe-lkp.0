@@ -1,123 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358080;
-	b=xuBgXck5n6miqC0dMr1oqFoN2XdTgL5PcAdXMRZ6nVnxDS9ZkiAw8uSEL4B9qvCF69mc
-	 At1PesvSB8B2Em70lOhKnkiUXrua/ZjCWJBm21YU7mDQNig5aeV22ORroKncNsNw5E4d8
-	 dOYMFfW69u0XYuu5+6gNaWwUHRuWqC0XfkAtPFEpgc4IyB7MIrIzrleusn4yJeqiaYYJm
-	 G+bFT3VxX7qxAMGyJvzI/gKqoIp/zNvCC5NvdEXN9bEGtYJ9j1GTscg/R5W4BKB2KGfK5
-	 Kt8PLGA189kLEPfYIAAo9jYLp2qspcgD/hnCBBJJayTcj4ihXyeyXg8aqt0F0Sq+iEA==
+	t=1797384514;
+	b=TF+wjj/16W7Bm/b2Fjh0YIVQMueEbPGzQTGrtO6zvJ9uNneMZcOH00MEe6/DfA9phHsM
+	 Nq/YoiIjqD28aK2RumWHjsVEDJ5WinBEfwcesBp/SebW5VG4zB1vxFeYjU79Kzwh5USlF
+	 /EpeDyrnBnRAN5/mwR6YeyNTvuGbmOZzyXQBfNtZlRF+MpPItO6gwlhE/t2TLj7ER2omc
+	 i4BQkXoc8308Le4gJ2NCuUDmJWdgs2cb0Ch9c119BgG3UHaGsqnEEUh8Aud0OSEsDUVBX
+	 PkDezgKCF5Ef9mDTaAZ4iJOQ5xbVPtJhEuUgiA6oG85jlCdf4YLmQhEccRvVK/hKp6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358080;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:User-Agent:X-Spamd-Result:
-	 X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=g+8quJ2r3018YdAmCZsh8whOOgD8eGCXS7n+W5sXdcA=;
-	b=XRyZw+exi0tvhuBHmOgreiOMuEKhbUhaCBgPZVfbmzozsNCm9OxKPmIPU274SKdXCViC
-	 ISqNk+6TUvXll3zB9cVbyyGGt/veddeBsUM8vb8c1/7sZuQKX+ViTcP2Q0hJaLaV2AMKB
-	 3avb4nZo373QaIpIH5Qb8dKGQcX7GPLn/sF0F3Lp6Ieg4JVb7o1ezkcWOMJYfM2gip1iZ
-	 i8VFBxZPjt0O/TUAdag+yzPeud/6fw+9TwzRSgFAVuZ3rmon/ktUiExCTNGrHmtkzfYmQ
-	 W712Yvk8/HCm3XGRvIdKNglR7jIEylwLAc8rRFfOfKeXveJzghI67bwJq+KZuMzSvwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797384514;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=9HIUNBxfpeb+754tmS2DFytwKjZm69lMkGy3bncnKos=;
+	b=W0XyuqNTA9gu13GWmtlZQZ69MVWP1CRGYZl+HQ8VXgxa3F9gp3aOKmJq/DQPfWneMZR2
+	 BQ7sXhLPyQRPgRjn1A38Ke3GhiBCLu7YzKYYSxAbZyZ2N1nSiLw+uc5xbmHo8uQmyzG39
+	 qJ09/3+DHhmMMZhPEQ88lHg24ajgOLt8xYIIpIqYKkDJIqIIGDuijtG7rmNNdWyf30YG/
+	 Grn/PrRPV0l09xY+g9c6sVYSPU7svEB0RJN51DOX961O/SJnqs9tp+d5vuv3xdo1VVTVH
+	 rhoN6M3k2JdMb6qolYWHwRsb4OLdlT1vfebG5niTBC0pXs909MbRSnLf59xYR9G1aXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QyWkl55Z;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/vikD0Vf";
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QyWkl55Z;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/vikD0Vf";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oBOJ6CCe;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C434606A31F;
-	Tue, 15 Dec 2026 18:08:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C434606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A91B4606A31D
+	for <oe-lkp@lists.linux.dev>; Wed, 16 Dec 2026 01:28:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A91B4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QyWkl55Z;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/vikD0Vf;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QyWkl55Z;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/vikD0Vf
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 9D35C22702;
-	Tue, 15 Dec 2026 18:07:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797358077;
-	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
-	 cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=g+8quJ2r3018YdAmCZsh8whOOgD8eGCXS7n+W5sXdcA=;
-	b=QyWkl55ZIITfauLJrxYXZjVkiS8apNvOUQzxfXs5laW0FEEx3FtV5zALnxHsX5g0xCB+Kf
-	vLJkgQcxlSB8b+1g6ivdbtzVt5MMzPYEnb2sKNvcoawV40eA5xhFcJHz8ME0cd5wClsLTd
-	p4CO3xGXK9HBm7UXFMXpsK1B8DwJ+Kk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797358077;
-	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
-	 cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=g+8quJ2r3018YdAmCZsh8whOOgD8eGCXS7n+W5sXdcA=;
-	b=/vikD0VfuaOxxdzNbJVoOu/JZC0EMTo22rGr1UQ1TmDaytA7G43BpVG/d3ULcLhiXfjMdc
-	XyaJ7RZCoaSVdkAA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797358077;
-	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
-	 cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=g+8quJ2r3018YdAmCZsh8whOOgD8eGCXS7n+W5sXdcA=;
-	b=QyWkl55ZIITfauLJrxYXZjVkiS8apNvOUQzxfXs5laW0FEEx3FtV5zALnxHsX5g0xCB+Kf
-	vLJkgQcxlSB8b+1g6ivdbtzVt5MMzPYEnb2sKNvcoawV40eA5xhFcJHz8ME0cd5wClsLTd
-	p4CO3xGXK9HBm7UXFMXpsK1B8DwJ+Kk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797358077;
-	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
-	 cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=g+8quJ2r3018YdAmCZsh8whOOgD8eGCXS7n+W5sXdcA=;
-	b=/vikD0VfuaOxxdzNbJVoOu/JZC0EMTo22rGr1UQ1TmDaytA7G43BpVG/d3ULcLhiXfjMdc
-	XyaJ7RZCoaSVdkAA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3022E1344F;
-	Tue, 15 Dec 2026 18:07:57 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id yWbsCP2BIWvUawAAD6G6ig
-	(envelope-from <dsterba@suse.cz>); Tue, 15 Dec 2026 18:07:57 +0000
-Date: Tue, 15 Dec 2026 19:07:55 +0100
-From: David Sterba <dsterba@suse.cz>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: kernel test robot <yi1.lai@intel.com>, oe-lkp@lists.linux.dev,
-	lkp@intel.com, linux-kernel@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, Will Deacon <will@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Waiman Long <longman@redhat.com>,
-	Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>, llvm@lists.linux.dev
-Subject: Re: [PATCH v2] locking/rwsem: don't let readers retain the lock past
- a queued writer
-Message-ID: <20261215180755.GA1008238@suse.cz>
-Reply-To: dsterba@suse.cz
-References: <20261126-rwsem-dont-steal-from-queued-writer-v2-1-9772914de49e@kernel.org>
- <202612080935.7463565b-lkp@intel.com>
- <axf1QXPmOhWJg5UA@gremlin>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oBOJ6CCe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797384514; x=1828920514;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=9HIUNBxfpeb+754tmS2DFytwKjZm69lMkGy3bncnKos=;
+  b=oBOJ6CCeBLB4cVQMUBnNLwwRCFtgxYaORc8UfH2DJWh+S74EeAcatWla
+   TyPzWP29aE+VfPfL2PKODeWnL1W5HwhcbmBg/e+M4PbfKlWutY+MqddZU
+   fL5hB4Jb3XTXC3/b4NhveLAZfIp59rxQFaZ96DYcTCpLbE/oicZoeEtFC
+   o83TlZ44ZfQ5uCF0F7JirpX8nirH8A8I1VBldkatFAQf3GF3LdegGEA98
+   LteYufGqNzvcyJbeK7APzVQk4oVGXHJsn7+uytIJ5DXuLh6vAFb0DWqqi
+   HgtSCiavpT4YjAkjn46j6bI7duF5dGj2RdeF2DWKWjQQIP2lKtFpjdUXI
+   g==;
+X-CSE-ConnectionGUID: dNi5TGyBSSGMu1CWB5FokQ==
+X-CSE-MsgGUID: as4Hh9P7Q+aeRRvMz4z4Xg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6321621"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="6321621"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 17:28:28 -0800
+X-CSE-ConnectionGUID: qUyB9d2oR0m6Rg1pUJGLnA==
+X-CSE-MsgGUID: //Ao3GTCQOCpToSHBY7rOw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="17669567"
+Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 17:28:27 -0800
+Date: Wed, 16 Dec 2026 09:28:23 +0800
+From: kernel test robot <yi1.lai@intel.com>
+To: Jim Cromie <jim.cromie@gmail.com>,
+	=?utf-8?Q?=C5=81ukasz?= Bartosik <ukaszb@chromium.org>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, yi1.lai@intel.com
+Subject: [jimc:dyndbg-maple-clean] [dyndbg]  6dde7e5ffc:
+ WARNING:at_lib/dynamic_debug.c:#ddebug_condense_sites
+Message-ID: <20261216021813.889cab55-lkp@intel.com>
 X-Mailing-List: oe-lkp@lists.linux.dev
 List-Id: <oe-lkp.lists.linux.dev>
 List-Post: <mailto:oe-lkp@lists.linux.dev>
@@ -127,72 +76,104 @@ List-Unsubscribe: <mailto:oe-lkp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-lkp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axf1QXPmOhWJg5UA@gremlin>
-User-Agent: Mutt/1.5.23.1-rc1 (2014-03-12)
-X-Spamd-Result: default: False [-13.00 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	HAS_REPLYTO(0.30)[dsterba@suse.cz];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_SOME(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[18];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	REPLYTO_ADDR_EQ_FROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:replyto,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -13.00
-X-Spam-Flag: NO
-X-Spam-Level: 
 
-On Tue, Dec 08, 2026 at 12:35:54PM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Tue, Dec 08, 2026 at 10:57:05AM +0800, kernel test robot wrote:
-> > 05441d697f7f9a92 38bd80d9177fe074c62293387f2
-> > ---------------- ---------------------------
-> >          %stddev     %change         %stddev
-> >              \          |                \
-> >     441.35 ±  6%     -10.6%     394.54        fxmark.ssd_btrfs_DWAL_128_directio.iowait_sec
-> >       6.98 ±  6%     -10.6%       6.24        fxmark.ssd_btrfs_DWAL_128_directio.iowait_util
-> >       9.31           -10.3%       8.35 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.irq_sec
-> >       0.15           -10.3%       0.13 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.irq_util
-> >       1.50           -21.4%       1.18        fxmark.ssd_btrfs_DWAL_128_directio.softirq_sec
-> >       0.02           -21.4%       0.02        fxmark.ssd_btrfs_DWAL_128_directio.softirq_util
-> >    1395077           -31.0%     962636 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.works
-> >      27859           -31.0%      19209 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.works/sec
-> >      32961 ±  5%     -42.5%      18968 ±  7%  fxmark.time.file_system_outputs
-> >       8165 ±  5%     -24.5%       6164 ± 12%  fxmark.time.voluntary_context_switches
-> 
-> The bigger deltas seem scheduling-related?
-> 
-> The fact that I can't even get this test to even delta on this _at all_ let
-> alone this much makes me wonder if there's something else at play here.
-> 
-> I do note that btrfs seems to be relying on rwsem implementation details
-> though (!)- 'The rwsem implementation does opportunistic spinning which
-> reduces number of * times the locking task needs to sleep.' - which seems
-> to not be a great strategy.
 
-We used to have own locking primitive for b-tree nodes which did more
-than spinning (reader preference, recursive). Removed in 196d59ab9ccc97
-("btrfs: switch extent buffer tree lock to rw_semaphore") with
-explanation. The switch to common locking was desirable for many reasons
-and the optimistic spinning is the only thing we rely on. In general a
-heavy seamphore does not need to go to sleep for possibly short locked
-sections, which we do have and I guess many other subsystems too.
+Hello,
 
-I do not see it as implementation detail but semantics of the locks, a
-soft promise that short locked sections will not cause sleep and
-potential delays or latency spikes. An implementation detail would be
-something like how long it will spin and such.
+kernel test robot noticed "WARNING:at_lib/dynamic_debug.c:#ddebug_condense_sites" on:
+
+commit: 6dde7e5ffc5edc320a205c337aaa9915fce62d18 ("dyndbg: Save _ddebug_site fields into a maple-tree") https://github.com/jimc/linux.git dyndbg-maple-clean
+
+in testcase: boot
+
+config: i386-randconfig-2008-20261214
+compiler: clang-23
+test machine: qemu-system-i386 -enable-kvm -cpu Haswell-noTSX,enforce,lm=off -smp 4 -m 4G
+
+(please refer to attached dmesg/kmsg for entire log/backtrace)
+
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <yi1.lai@intel.com>
+| Closes: https://lore.kernel.org/oe-lkp/20261216021813.889cab55-lkp@intel.com
+
+
+[    0.530078][    T1] ------------[ cut here ]------------
+[    0.531930][    T1] WARNING: lib/dynamic_debug.c:1823 at ddebug_condense_sites+0x5d6/0x600, CPU#0: swapper/0/1
+[    0.534348][    T1] Modules linked in:
+[    0.535679][    T1] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Tainted: G                T   7.4.0-rc6+ #1 PREEMPT(full)
+[    0.538440][    T1] Tainted: [T]=RANDSTRUCT
+[    0.539931][    T1] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    0.542479][    T1] EIP: ddebug_condense_sites (dynamic_debug.c:1738)
+[    0.543973][    T1] Code: e8 4f 52 6b ff 89 d9 89 fa 83 c4 10 e9 83 fe ff ff 50 56 68 de e4 9b 51 68 16 96 a7 51 e8 32 52 6b ff 83 c4 10 e9 85 fe ff ff <0f> 0b e9 b8 fe ff ff 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90
+All code
+========
+   0:	e8 4f 52 6b ff       	call   0xffffffffff6b5254
+   5:	89 d9                	mov    %ebx,%ecx
+   7:	89 fa                	mov    %edi,%edx
+   9:	83 c4 10             	add    $0x10,%esp
+   c:	e9 83 fe ff ff       	jmp    0xfffffffffffffe94
+  11:	50                   	push   %rax
+  12:	56                   	push   %rsi
+  13:	68 de e4 9b 51       	push   $0x519be4de
+  18:	68 16 96 a7 51       	push   $0x51a79616
+  1d:	e8 32 52 6b ff       	call   0xffffffffff6b5254
+  22:	83 c4 10             	add    $0x10,%esp
+  25:	e9 85 fe ff ff       	jmp    0xfffffffffffffeaf
+  2a:*	0f 0b                	ud2		<-- trapping instruction
+  2c:	e9 b8 fe ff ff       	jmp    0xfffffffffffffee9
+  31:	90                   	nop
+  32:	90                   	nop
+  33:	90                   	nop
+  34:	90                   	nop
+  35:	90                   	nop
+  36:	90                   	nop
+  37:	90                   	nop
+  38:	90                   	nop
+  39:	90                   	nop
+  3a:	90                   	nop
+  3b:	90                   	nop
+  3c:	90                   	nop
+  3d:	90                   	nop
+  3e:	90                   	nop
+  3f:	90                   	nop
+
+Code starting with the faulting instruction ===========================================
+   0:	0f 0b                	ud2
+   2:	e9 b8 fe ff ff       	jmp    0xfffffffffffffebf
+   7:	90                   	nop
+   8:	90                   	nop
+   9:	90                   	nop
+   a:	90                   	nop
+   b:	90                   	nop
+   c:	90                   	nop
+   d:	90                   	nop
+   e:	90                   	nop
+   f:	90                   	nop
+  10:	90                   	nop
+  11:	90                   	nop
+  12:	90                   	nop
+  13:	90                   	nop
+  14:	90                   	nop
+  15:	90                   	nop
+[    0.549911][    T1] EAX: aaaaceb9 EBX: aaaaceb9 ECX: 41973c74 EDX: 00000000
+[    0.551971][    T1] ESI: 41973c74 EDI: 52370b40 EBP: 41973c48 ESP: 41973c1c
+[    0.554363][    T1] DS: 007b ES: 007b FS: 00d8 GS: 0000 SS: 0068 EFLAGS: 00010203
+[    0.556744][    T1] CR0: 80050033 CR2: ffd3b000 CR3: 126a7000 CR4: 001506d0
+[    0.559106][    T1] Call Trace:
+[    0.560324][    T1]  ? up_write (locking/rwsem.c:1687)
+[    0.561775][    T1]  ? blocking_notifier_chain_register (notifier.c:318)
+[    0.563849][    T1]  ? dynamic_debug_init (dynamic_debug.c:2108)
+[    0.565171][    T1]  ? local_clock (sched/clock.c:321)
+[    0.566662][    T1]  ? add_device_randomness (linux/spinlock.h:425 char/random.c:936)
+
+The kernel config and materials to reproduce are available at:
+https://download.01.org/0day-ci/archive/20261216/20261216021813.889cab55-lkp@intel.com
+
+
+--
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
+
