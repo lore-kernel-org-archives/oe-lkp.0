@@ -1,75 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797818795;
-	b=OeN/pJNlv8l/PYfKEEwfGjoUeldhnjOaSZkOVY6v4hO8kYWgExAt1MysLVdHfi8g40KZ
-	 3X7WLLAgYzaJsvcK5mUdSZnOAzbqUeMU2XoFJ3tWihpPlEbn3AAkXF1seWMtbg9n24NPO
-	 LRKgZnVq1XsUkFvVUycrTHMOlScw0Lg9wNr/mskLvxsTvrVunVpI1JE0g/GV26jUXBe6J
-	 Jqsx9nvUyEr8/R5HkkU1kPOvsUSbI44AGCRmLKrfC9MJ0wZXiewy3oOmsOWJnQvKflMtz
-	 sZ8IoeTebOF45VMd2uqFALBmR5+OOwaV3SWMGndNYbgb8UR1PSSEWJpuxh2SyZnlb2A==
+	t=1797819443;
+	b=LetYFLcdITChgqgnxTqN8bqO/Xcpsa3cBudzFDacxYj741v9uK8AtTpR2RNZu1s4boJJ
+	 bg7iq5NSjE4uXBX7cMh2qVNJa1jza47d4SPN4PFcSzkjUIT9H9wZErYvOu4a+w+dQJkUX
+	 h6P8sWRBQJ1LFpUqZWmRo/eDuMXkdJzFRZyL7v9LWrmoS6zfoyJ4Wh9puhJhNfRr3o/cT
+	 ltsY9ha1g0K7Eg7+fflubt3+eYNZn4V5o6WIivjQLRVwf3yIXk38Y+MhPTifEvKfcsUUU
+	 TpWvbzuwn2WzBm1r3dj+s6mEO42l+s7e6l2CU0xVF6iZUbSDbC0Pms+38pYwYaM9ayw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797818795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797819443;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=y94wGuhrMAZSFWYrpoyyguC+KrIucuF+85b2UMUOLdY=;
-	b=CgpP1fKLkW+uxNgsc7FtfRiURwyPLXbamhuLoi7E4GerMQcD3Er+/oC1eFZhdkJNMTg2
-	 VpkaPFtWD71sk1PICD71kmPLw8TukXsgeSo5NCtY7di/lToCUkjIZBeHAcSKHGtf+U4GW
-	 MBUooaJ2H+etdnLZX9PVYbe41Ggud4RJZOEHZtioVVBm/ThRADP7sWrGVMBj+lmEgCYPN
-	 K5fV7qor03pNxG/2+do1ShVGIMyOYICU7spW7tLB5c3bdOT73NGAZ6pGeoe6W3n6KBTI8
-	 e8WsCxbpbCO7GOOfOKpwXlhblIhzHka6JXDxV1ViCk8k/zgRB3kxstRXDq+q25LFejg==
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=feVEmQRo/wVt0ODdg4lZOZc0bUXsJnMmiJOqiIoecug=;
+	b=LedNCogl67wPpRcx1qvqunz90MtXKF4POvRtStoBwO8fYq4GKKUJ/DWIFUPUwrBXdnGy
+	 0eOs3JIH4B35wqwWiDEnFGtsxRmf3t2P8QM2ifNwOicRboOmhDMjt7P+7HmWj2XRVU5FB
+	 NMYyO/DpJWabhF0W+L8MM53GPWIA2ZVQ44g1QI8/+F6vIVn5yyFgGH5I2B+aVOPVj5Zhf
+	 FtQ8us0UJFHwtUbIFGeJ0JkYFRFkZjKw+g1LbderkeDLEu7Z9bl7Wl6JhF7W8OxDX6KwU
+	 7j3sUxmaiAMxomLmNETMVRqSEUwFiDREq8ZabIu2Ht0NjpbhkLEvnTXAQdUg09hO2LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ieadPB64;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CGlJpU9A;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7BDF606A31A
-	for <oe-lkp@lists.linux.dev>; Mon, 21 Dec 2026 02:06:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7BDF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1A5C606A31A
+	for <oe-lkp@lists.linux.dev>; Mon, 21 Dec 2026 02:17:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1A5C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ieadPB64
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CGlJpU9A
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797818795; x=1829354795;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=y94wGuhrMAZSFWYrpoyyguC+KrIucuF+85b2UMUOLdY=;
-  b=ieadPB64PGR+VDZkaPK0LMvYpVGA6EdonqKMjD9Dfl+1KF0FivnoaHoR
-   nW8WgHgTCTG5hZpUtUiq6KR5yVOlvUZxM2t8lwlBiYQ66s5InGok1FOf0
-   724nZtKom2sN7YWo/r+6D488Hr/xZQI/I1XRaxxEDXpRVaRCXtFwOP+Ej
-   lm5+R7CLAdw2wU0dBZv14glGpRgpK7PVQCAV9nC7RpVGf+qsEgoKb5raW
-   0Gkk8rWE/kcDu+qLA7+qOsnkC7EkVaiaNXNJ1qoMi+yjNiooeclcP8FK0
-   FE7+zgvVnDW5PhCXRLZf9PgfEyb6eoYDZ+R4c/4nK/34a2hwZvtsPzeCs
+  t=1797819442; x=1829355442;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=feVEmQRo/wVt0ODdg4lZOZc0bUXsJnMmiJOqiIoecug=;
+  b=CGlJpU9AI5uCbG+7dkzqRPSliZbZLrPEh99bJ54jovlKbg+pIwdDsJJT
+   f/HE1jQ35KBnJhmbcWKCes7niwkh/LpnplGwNjn69BQW87djGDHWV+f6r
+   2nY2zSC8UO0VrkycLxm2ZbzDuRZsevsrH2k/lTy9k3NJJed2hH1W21srA
+   ur0T5gQbFYZur4dwy8Jz2jAhh2zZeOC4vUiwIVkQYtK2fNjwPjeJag6dh
+   rY/YSYmVtid8j2Tp2H+3xjOCqKYHWf18nPZYh2IXlq3koPrI2mCJCmws/
+   FlzJQU6FpVSXdA3l+Qe9YAx4Lber9JMXqiMZFwd4s7q149FdaMocr+tyG
    A==;
-X-CSE-ConnectionGUID: 5r1KVwUQRUKj57o800MyuA==
-X-CSE-MsgGUID: WES872gVTVaovpQIlISfVQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6913342"
+X-CSE-ConnectionGUID: VJ8ItNWTQAiRX1AfGqrsnA==
+X-CSE-MsgGUID: tEqPhrETRO+7ZJixeRQADw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6942567"
 X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="6913342"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 18:06:35 -0800
-X-CSE-ConnectionGUID: 8GsFdmKgRtquxAARZTJaaA==
-X-CSE-MsgGUID: qvEn5kIoTw2iRhaqPjSBNA==
+   d="scan'208";a="6942567"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 18:17:22 -0800
+X-CSE-ConnectionGUID: xyRdHZBnTyCh4m4awk9D4w==
+X-CSE-MsgGUID: Lsy7naTGSGSlLiNlYxW/Dg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="20240877"
+   d="scan'208";a="10133861"
 Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 18:06:32 -0800
-Date: Mon, 21 Dec 2026 10:06:29 +0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 18:17:21 -0800
+Date: Mon, 21 Dec 2026 10:17:17 +0800
 From: kernel test robot <yi1.lai@intel.com>
-To: Christian Brauner <brauner@kernel.org>
+To: Jens Axboe <axboe@kernel.dk>
 Cc: oe-lkp@lists.linux.dev, lkp@intel.com,
-	Christian Brauner <christianvanbrauner@gmail.com>,
-	yi1.lai@intel.com
-Subject: [brauner-github:work.readdir.kbuf.eofpos] [readdir]  e446049ca3:
- aim9.dir_rtns_1.ops_per_sec 20.2% improvement
-Message-ID: <20261221022656.120d7406-lkp@intel.com>
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+	linux-fsdevel@vger.kernel.org, yi1.lai@intel.com
+Subject: [axboe:nowait/eventfd] [eventfd]  15c6488186:
+ will-it-scale.per_thread_ops 3.7% regression
+Message-ID: <20261221092735.6f951e75-lkp@intel.com>
 X-Mailing-List: oe-lkp@lists.linux.dev
 List-Id: <oe-lkp.lists.linux.dev>
 List-Post: <mailto:oe-lkp@lists.linux.dev>
@@ -79,27 +78,32 @@ List-Unsubscribe: <mailto:oe-lkp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-lkp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-
 
 
 Hello,
 
-kernel test robot noticed a 20.2% improvement of aim9.dir_rtns_1.ops_per_sec on:
+kernel test robot noticed a 3.7% regression of will-it-scale.per_thread_ops on:
 
-commit: e446049ca3b74e7f60d0af2a54ef6450385380b3 ("readdir: use a kernel buffer for getdents64 callbacks") https://github.com/brauner/linux.git work.readdir.kbuf.eofpos
 
-testcase: aim9
+commit: 15c6488186524d84295043ef969354daf65c9cd0 ("eventfd: convert write to write_iter") https://git.kernel.org/cgit/linux/kernel/git/axboe/linux.git nowait/eventfd
+
+testcase: will-it-scale
 config: x86_64-rhel-9.4
 compiler: gcc-14
-test machine: 288 threads 2 sockets Intel(R) Xeon(R) 6780E  CPU @ 2.2GHz (Sierra Forest) with 1024G memory
+test machine: 224 threads 2 sockets Intel(R) Xeon(R) Platinum 8480CTDX (Sapphire Rapids) with 512G memory
 parameters:
 
-	testtime: 300s
-	test: dir_rtns_1
+	nr_task: 100%
+	mode: thread
+	test: eventfd1
 	cpufreq_governor: performance
+
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <yi1.lai@intel.com>
+| Closes: https://lore.kernel.org/oe-lkp/20261221092735.6f951e75-lkp@intel.com
 
 
 Details are as below:
@@ -107,23 +111,23 @@ Details are as below:
 
 
 The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261221/20261221022656.120d7406-lkp@intel.com
+https://download.01.org/0day-ci/archive/20261221/20261221092735.6f951e75-lkp@intel.com
 
 =========================================================================================
-compiler/cpufreq_governor/kconfig/rootfs/tbox_group/test/testcase/testtime:
-  gcc-14/performance/x86_64-rhel-9.4/debian-13-x86_64-20250902.cgz/lkp-srf-2sp5/dir_rtns_1/aim9/300s
+compiler/cpufreq_governor/kconfig/mode/nr_task/rootfs/tbox_group/test/testcase:
+  gcc-14/performance/x86_64-rhel-9.4/thread/100%/debian-13-x86_64-20250902.cgz/lkp-spr-2sp5/eventfd1/will-it-scale
 
 commit: 
-  537980b1ed ("proc: don't end /proc before the pids")
-  e446049ca3 ("readdir: use a kernel buffer for getdents64 callbacks")
+  a9ef294643 ("eventfd: convert write to write_iter")
+  15c6488186 ("eventfd: convert write to write_iter")
 
-537980b1edb2517d e446049ca3b74e7f60d0af2a54e
+a9ef294643b352fb 15c6488186524d84295043ef969
 ---------------- --------------------------- 
          %stddev     %change         %stddev
              \          |                \  
-  12868445           +20.2%   15471511        aim9.dir_rtns_1.ops_per_sec
-    240.93            -5.9%     226.66        aim9.time.system_time
-     58.08 ±  2%     +24.6%      72.36        aim9.time.user_time
+ 5.412e+08            -3.7%   5.21e+08        will-it-scale.224.threads
+   2416134            -3.7%    2325682        will-it-scale.per_thread_ops
+ 5.412e+08            -3.7%   5.21e+08        will-it-scale.workload
 
 
 Disclaimer:
