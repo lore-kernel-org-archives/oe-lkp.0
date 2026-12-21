@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797818594;
-	b=tk4Ei4BqepuzePu5n7SOPgMDW1q3PyISil9Jl1c87NBj7JUhtHJxU07BbfRjxZT2V/CO
-	 EgdACePxqC8n3O8sZrEOuDo0gewfYCvnAmoA5UxzZD3EL1RXF5GG0nf/yvXXBT+mlT1Wa
-	 pQh0FsmeoCwzeCRcFSmJHj0QJ0EbjNZTzQIXKpeX+UGKtgPHMNUd+lzz2MDIHHj2Qp8Aq
-	 rduQ9+oEwl1b8ii5OcJj32HuiT3l99A6m6gUOm5NV1m6CznM3A0Wnkw4imUlJCDUQ3P62
-	 MVmv/7MA1NyPHB6heSkEO5etYrKQcrus6o1rXjVOm8gZhT8MS5o2rO1YBidppSlbdwQ==
+	t=1797818795;
+	b=OeN/pJNlv8l/PYfKEEwfGjoUeldhnjOaSZkOVY6v4hO8kYWgExAt1MysLVdHfi8g40KZ
+	 3X7WLLAgYzaJsvcK5mUdSZnOAzbqUeMU2XoFJ3tWihpPlEbn3AAkXF1seWMtbg9n24NPO
+	 LRKgZnVq1XsUkFvVUycrTHMOlScw0Lg9wNr/mskLvxsTvrVunVpI1JE0g/GV26jUXBe6J
+	 Jqsx9nvUyEr8/R5HkkU1kPOvsUSbI44AGCRmLKrfC9MJ0wZXiewy3oOmsOWJnQvKflMtz
+	 sZ8IoeTebOF45VMd2uqFALBmR5+OOwaV3SWMGndNYbgb8UR1PSSEWJpuxh2SyZnlb2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797818594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797818795;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding;
-	bh=GxTldNv0cq1wqODJugqc+1GIMgLAU5qKmrIY1xgLJtU=;
-	b=ze08Fvp9eAJfshMHBduNDBybsMftLXVWVG+JuVojwPhbUZwNYbG3OieCZYAKKC/7GKul
-	 y75tttM3w0zoUUjITcuz1xnLvyNdc9TFHq5GUsQeLRZ9bCY7eWq2xawf3pcZzcqGh/Z4U
-	 cWSmX8aX+Q35i8F8dw/LmnM00j/Wk2GPiL/+7Qv0pediqP9O5CRdpAyFQ1UKfboFYwopp
-	 eoTUgN/mx744aBx9DRL4dYYOdsjYqTtiTJmnb6b9V/RZMwGkIVrbzCTNmgk15SKG6sxjy
-	 A/piZYhbo9EW07i2i/O945NqeGkTeHzErVMNamQ3IVLwgr25VLfdTz+j25SKaR1N1wQ==
+	bh=y94wGuhrMAZSFWYrpoyyguC+KrIucuF+85b2UMUOLdY=;
+	b=CgpP1fKLkW+uxNgsc7FtfRiURwyPLXbamhuLoi7E4GerMQcD3Er+/oC1eFZhdkJNMTg2
+	 VpkaPFtWD71sk1PICD71kmPLw8TukXsgeSo5NCtY7di/lToCUkjIZBeHAcSKHGtf+U4GW
+	 MBUooaJ2H+etdnLZX9PVYbe41Ggud4RJZOEHZtioVVBm/ThRADP7sWrGVMBj+lmEgCYPN
+	 K5fV7qor03pNxG/2+do1ShVGIMyOYICU7spW7tLB5c3bdOT73NGAZ6pGeoe6W3n6KBTI8
+	 e8WsCxbpbCO7GOOfOKpwXlhblIhzHka6JXDxV1ViCk8k/zgRB3kxstRXDq+q25LFejg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X631xT3r;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ieadPB64;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37D34606A332
-	for <oe-lkp@lists.linux.dev>; Mon, 21 Dec 2026 02:03:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37D34606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7BDF606A31A
+	for <oe-lkp@lists.linux.dev>; Mon, 21 Dec 2026 02:06:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7BDF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X631xT3r
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ieadPB64
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797818593; x=1829354593;
+  t=1797818795; x=1829354795;
   h=date:from:to:cc:subject:message-id:mime-version:
    content-transfer-encoding;
-  bh=GxTldNv0cq1wqODJugqc+1GIMgLAU5qKmrIY1xgLJtU=;
-  b=X631xT3rPmshnwMxzrJaLxW622NHW+n3c4/0o48XHWq70rvsrlONZOFA
-   Rw1HT6tcrhoRRiAwToOd4+AlSCIGk6z1enyh+G7HfkF8nprG4bZ1shzjQ
-   LOyTHb/JOTFpzcZhZs8TIwQXojFNpXiNcHE9Sv1ezspFCGqubWg8JdkWF
-   Qw/lxw597Id+uRV/HCK0U7md2kaUDeLByuamu4HYVlLl8lPbBzikvdUx+
-   JHw2Ug66Dla3ldvbKNodyp104fc1ohFSAvFNtovQwHkF1NiUVI6n5Zswa
-   agh8LdSpEUrhDlBxmkMBOTEW644eHFaeAZd3ZJROTou+SA4Xo+yNLEafz
+  bh=y94wGuhrMAZSFWYrpoyyguC+KrIucuF+85b2UMUOLdY=;
+  b=ieadPB64PGR+VDZkaPK0LMvYpVGA6EdonqKMjD9Dfl+1KF0FivnoaHoR
+   nW8WgHgTCTG5hZpUtUiq6KR5yVOlvUZxM2t8lwlBiYQ66s5InGok1FOf0
+   724nZtKom2sN7YWo/r+6D488Hr/xZQI/I1XRaxxEDXpRVaRCXtFwOP+Ej
+   lm5+R7CLAdw2wU0dBZv14glGpRgpK7PVQCAV9nC7RpVGf+qsEgoKb5raW
+   0Gkk8rWE/kcDu+qLA7+qOsnkC7EkVaiaNXNJ1qoMi+yjNiooeclcP8FK0
+   FE7+zgvVnDW5PhCXRLZf9PgfEyb6eoYDZ+R4c/4nK/34a2hwZvtsPzeCs
    A==;
-X-CSE-ConnectionGUID: 8v5ti9BOQzCXiPrWEJS0uQ==
-X-CSE-MsgGUID: KSgPgKBPSpKry8IYUA4vyg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6908698"
+X-CSE-ConnectionGUID: 5r1KVwUQRUKj57o800MyuA==
+X-CSE-MsgGUID: WES872gVTVaovpQIlISfVQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6913342"
 X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="6908698"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 18:03:13 -0800
-X-CSE-ConnectionGUID: uaCttoyDTxOrxx4qml/ubA==
-X-CSE-MsgGUID: 2DeNVn/wTkKhkrlbtmqXlQ==
+   d="scan'208";a="6913342"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 18:06:35 -0800
+X-CSE-ConnectionGUID: 8GsFdmKgRtquxAARZTJaaA==
+X-CSE-MsgGUID: qvEn5kIoTw2iRhaqPjSBNA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="18714885"
+   d="scan'208";a="20240877"
 Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 18:03:11 -0800
-Date: Mon, 21 Dec 2026 10:03:07 +0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 18:06:32 -0800
+Date: Mon, 21 Dec 2026 10:06:29 +0800
 From: kernel test robot <yi1.lai@intel.com>
-To: Lorenzo Stoakes <ljs@kernel.org>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
-	x86@kernel.org, Ingo Molnar <mingo@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Waiman Long <longman@redhat.com>, yi1.lai@intel.com
-Subject: [tip:locking/core] [locking/rwsem]  366f9b2ba4:
- blogbench.write_score 64.4% regression
-Message-ID: <20261221022519.4f9f574-lkp@intel.com>
+To: Christian Brauner <brauner@kernel.org>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com,
+	Christian Brauner <christianvanbrauner@gmail.com>,
+	yi1.lai@intel.com
+Subject: [brauner-github:work.readdir.kbuf.eofpos] [readdir]  e446049ca3:
+ aim9.dir_rtns_1.ops_per_sec 20.2% improvement
+Message-ID: <20261221022656.120d7406-lkp@intel.com>
 X-Mailing-List: oe-lkp@lists.linux.dev
 List-Id: <oe-lkp.lists.linux.dev>
 List-Post: <mailto:oe-lkp@lists.linux.dev>
@@ -88,50 +87,43 @@ Content-Transfer-Encoding: 8bit
 
 Hello,
 
-kernel test robot noticed a 64.4% regression of blogbench.write_score on:
+kernel test robot noticed a 20.2% improvement of aim9.dir_rtns_1.ops_per_sec on:
 
-commit: 366f9b2ba4bc7087c302c50b39f994962b759ccb ("locking/rwsem: Don't let readers retain the lock past a queued writer") https://git.kernel.org/cgit/linux/kernel/git/tip/tip.git locking/core
+commit: e446049ca3b74e7f60d0af2a54ef6450385380b3 ("readdir: use a kernel buffer for getdents64 callbacks") https://github.com/brauner/linux.git work.readdir.kbuf.eofpos
 
-testcase: blogbench
+testcase: aim9
 config: x86_64-rhel-9.4
 compiler: gcc-14
-test machine: 72 threads 1 sockets INTEL(R) XEON(R) 6553P-B (Granite Rapids) with 32G memory
+test machine: 288 threads 2 sockets Intel(R) Xeon(R) 6780E  CPU @ 2.2GHz (Sierra Forest) with 1024G memory
 parameters:
 
-	disk: 1SSD
-	fs: btrfs
+	testtime: 300s
+	test: dir_rtns_1
 	cpufreq_governor: performance
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/20261221022519.4f9f574-lkp@intel.com
 
 Details are as below:
 -------------------------------------------------------------------------------------------------->
 
+
 The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261221/20261221022519.4f9f574-lkp@intel.com
+https://download.01.org/0day-ci/archive/20261221/20261221022656.120d7406-lkp@intel.com
 
 =========================================================================================
-compiler/cpufreq_governor/disk/fs/kconfig/rootfs/tbox_group/testcase:
-  gcc-14/performance/1SSD/btrfs/x86_64-rhel-9.4/debian-13-x86_64-20250902.cgz/lkp-gnr-1ap2/blogbench
+compiler/cpufreq_governor/kconfig/rootfs/tbox_group/test/testcase/testtime:
+  gcc-14/performance/x86_64-rhel-9.4/debian-13-x86_64-20250902.cgz/lkp-srf-2sp5/dir_rtns_1/aim9/300s
 
 commit: 
-  66fdf3b779 ("Merge branch 'locking/urgent' into locking/core, to merge fixes")
-  366f9b2ba4 ("locking/rwsem: Don't let readers retain the lock past a queued writer")
+  537980b1ed ("proc: don't end /proc before the pids")
+  e446049ca3 ("readdir: use a kernel buffer for getdents64 callbacks")
 
-66fdf3b779d88249 366f9b2ba4bc7087c302c50b39f
+537980b1edb2517d e446049ca3b74e7f60d0af2a54e
 ---------------- --------------------------- 
          %stddev     %change         %stddev
              \          |                \  
-    288912            +3.8%     299938        blogbench.read_score
-  61865133           -61.2%   23996246 ±  3%  blogbench.time.file_system_outputs
-   8793598            +9.6%    9638051        blogbench.time.involuntary_context_switches
-      6863            +3.4%       7094        blogbench.time.percent_of_cpu_this_job_got
-     17131            +2.9%      17627        blogbench.time.system_time
-      3475            +5.6%       3668        blogbench.time.user_time
-   3421716           +53.5%    5253893        blogbench.time.voluntary_context_switches
-      7502           -64.4%       2671 ±  3%  blogbench.write_score
+  12868445           +20.2%   15471511        aim9.dir_rtns_1.ops_per_sec
+    240.93            -5.9%     226.66        aim9.time.system_time
+     58.08 ±  2%     +24.6%      72.36        aim9.time.user_time
 
 
 Disclaimer:
@@ -143,4 +135,5 @@ design or configuration may affect actual performance.
 -- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
+
 
