@@ -1,85 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798076407;
-	b=RtAntPlljk0w4oLkMQgnfpQdfPDZn2Ft/5ap9Y9IsmlxDXzUoQtK+Bx1QFatbCC9Oez/
-	 pJFWJzr1Rcv1Mg5LDd9Q+5tyoOItHCS+3wiLQhsovUEVt1sgmR7xhpjaecOuLkWUtMtEf
-	 cWkl5J+OXLVl89cWHiv7N1maj4gS2QEsBxZXr43EWW0AQgq31s3AWQt0JyzrA25VMrkbh
-	 xjyXeTy0MUiIAKwQjuEj2HGnd+w0BhzFIlqkbw7iLab/bpzKl4wv9CQdHeeuommoykWgp
-	 5ZVV8ecu3oaxUC0LuRd+c8S3K1+Fs1r7U0jyXZQvr19+9mtSIsk+0uurXQGFAZDbxCQ==
+	t=1798106023;
+	b=kQKXTzQne7S3IYZinVaV5yMHsEGBbFun7I6cy5DoERZJCqQr8c1COEOqLCnmgdwCJsvd
+	 zENX/3fO0faz5PnDB77D+pJO3cBMv7bSMoRlorh1vUDAi23BxoDhW25/VrB1kIaKDhtzt
+	 Z9stXLpH3p9Cts9i3r+q+mj+QZynDCXtjh1+GOdB8MZQiuPljtcdzsQhmeU72Tr9MyeId
+	 +U/sxffbRUROGOQE3+Dd4lK+FFZJLLLMchRvcVp4t4TU5LCY0krcSxmuPSTog3//nNHBn
+	 by6ZiX0XsT+a5wkLRnIItysbfz3wOtGhUhzelRKkyy7ROUUbAl5csW7P/Kdx9WMsJzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798076407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798106023;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=pWua+AgmW4iRxTpFSfgGHj2fWmjbS+ThMGMCv3Xt65U=;
-	b=ezlGEo9wzW9eABWs84CmVzx1+ZME7pggFPhsz5JsUXXH55alhg4cKYojHuCs4esothkG
-	 dpHa99NY3+PVvaujrbWqkLa7fSwBQzzBoDcyQvVspV6eN+sv5GMrbCyBHCe86SkP340Vr
-	 ahSXeJ+34UcEc7QIhXD2lxsN1hsMeBIEVqaLpG7bBHHaP9Tx2JmAN4g4NezWuTGMgNXi5
-	 vd5opXyDDuylYb+9fUaiUHMqA9ytyVvgFsY2VK7rbvgZ+348Wzngkyq4BtJ7t2mUc0hFR
-	 nEMwqkUGbxkDibMbTaPs/EuBIO+tnKvWErLaqm/GU+wKNlG8265ACDNO61KrZe1PeRw==
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=sXiB78YB3Otcl9+IvpfL232hkcl6gDvZvRp9eq32ebg=;
+	b=iYpBQCxsbEubOQegWmYsu93OP3/+FTbafpMCajl48ozZ26QrtWdGo4ID8pbQQXXnfKKf
+	 rXXH1jal+IxmRDf34HAw5VIcAgTqDQ+akFIgGWC4/O+MQzqPtQKUzOhy6xCnS57/Q3ITo
+	 8L2+dagm3q64sZroUhT889p+EtfAPgFuhMs6wi8+Mutjfz+Gf+aceUNU4CXbNe0nAWvst
+	 fS/zWEz1hKI+N0PQHhvFphvGKJk5BZhSmpYcsFA83J0QIVMLB5ML40Wscz0yAz+5/k0qs
+	 9b90cGZJSU2OpcJJTtTbMLDG58rmY5NFQsIlaVmNGVmrPWZrLFGb+OVIZKt2Zvznfng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="nGSBhM/5";
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BIpp2sMI;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F900606A31F
-	for <oe-lkp@lists.linux.dev>; Thu, 24 Dec 2026 01:40:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F900606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4F24606A31A
+	for <oe-lkp@lists.linux.dev>; Thu, 24 Dec 2026 09:53:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4F24606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nGSBhM/5
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BIpp2sMI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798076406; x=1829612406;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   in-reply-to;
-  bh=pWua+AgmW4iRxTpFSfgGHj2fWmjbS+ThMGMCv3Xt65U=;
-  b=nGSBhM/5uOZdTZXLG/hei+b0NkZXuzqY2TVlOFVvhgDeHzYhqroV+Lmc
-   EI8vQmRrhgwiLI0wNzC31KCEm9/PiGao8tfKXwf1rAiH7MYRKCeryrC5s
-   KxTrz7BLpy2OFGuiB5IsI/TJLp3grNS8YY5jv/AxkXm24CkVS+JWNtMHi
-   aZKdbXpiNz48zadolLc2bLVRjdNDS2YYEZUbX7mlVN7F+Wi7yMYvuu5N9
-   P2Kpdf1gC6pBEw/oojrCEGM9JuqOq2hhMoSvs+loZD8/rV830bEeLNxVJ
-   pUQ5caqEmG7GCJwgrGvTHOoMUSvQVGRD3a7vqKWmU+2LLR51hhaSxKwyB
+  t=1798106023; x=1829642023;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=sXiB78YB3Otcl9+IvpfL232hkcl6gDvZvRp9eq32ebg=;
+  b=BIpp2sMI9tE9libExfpu8lh8fps4TYYRcQEFDcy7OU9UmcaQjCLwWgci
+   f+IZGLozUyyYtTlBq2Ru8+MX2Gt6cLFjuLHQwGmEx+qlX3W2GL7pFo5EK
+   /t0nbPVn0ro9R9V7ox5FAvAnUvxgb+iSAe6nIP28BU+BujjeWxStIx2sp
+   WKik0IBaXDgRhwHbEDft6wmW5UkaJYIUEWlx0GfymLGYJHkaEVtL+ECTm
+   P7JVggm7xjLLCjYDqnQEXmIV8Ukt3AJ+lfmhMASY7rAqf738uQjdGeX4W
+   vQT9PLIo9b1ZlwgApf6GFZQKxqz2rJboSd7Dpm1cH/eUfEpoquxM8B5Vl
    w==;
-X-CSE-ConnectionGUID: hAaIqltTTqmbd2T/785KFg==
-X-CSE-MsgGUID: z26qE8JOQ8OiytCYkmmO2g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7155309"
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7155309"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 17:40:05 -0800
-X-CSE-ConnectionGUID: hG5sF0q2TS+mXYHH9Z2hQg==
-X-CSE-MsgGUID: SsImFyb0RCGqaWub2h3LdQ==
+X-CSE-ConnectionGUID: uyhYbTrgTeOWBqtyXr08wg==
+X-CSE-MsgGUID: EzEv/+VhSMWJvLlBpvd15w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7190834"
+X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
+   d="scan'208";a="7190834"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 01:53:43 -0800
+X-CSE-ConnectionGUID: Q4yAlW2rRkClSSksPfCLAw==
+X-CSE-MsgGUID: OEHKSNRbQf+Owoy1FKad3w==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="21141475"
+X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
+   d="scan'208";a="20189405"
 Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 17:40:00 -0800
-Date: Thu, 24 Dec 2026 09:39:57 +0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 01:53:25 -0800
+Date: Thu, 24 Dec 2026 17:53:12 +0800
 From: kernel test robot <yi1.lai@intel.com>
-To: Beomseok Kim <dilddream31@gmail.com>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com,
-	Eric Dumazet <edumazet@kernel.org>,
-	linux-security-module@vger.kernel.org, netdev@vger.kernel.org,
-	mic@digikod.net, Beomseok Kim <dilddream31@gmail.com>,
-	Matthieu Buffet <matthieu@buffet.re>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	yi1.lai@intel.com
-Subject: Re: [PATCH v1 1/2] landlock: Add socket_autobind LSM hook to fix UDP
- autobind race
-Message-ID: <20261224091950.ba2f46a4-lkp@intel.com>
+To: linux+lkp@weissschuh.net
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, yi1.lai@intel.com
+Subject: [thomas-weissschuh:b4/timekeeping-tz-update] c8bcb2096e:
+ BUG:kernel_NULL_pointer_dereference,address
+Message-ID: <20261224172812.6d59719a-lkp@intel.com>
 X-Mailing-List: oe-lkp@lists.linux.dev
 List-Id: <oe-lkp.lists.linux.dev>
 List-Post: <mailto:oe-lkp@lists.linux.dev>
@@ -91,950 +77,132 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213014811.637568-2-dilddream31@gmail.com>
+
 
 
 Hello,
 
-kernel test robot noticed "kselftests.landlock.net_test.trace_net_address.ipv6_udp_autobind.deny_access_net.fail" on:
+kernel test robot noticed "BUG:kernel_NULL_pointer_dereference,address" on:
 
-commit: 3100fdd87a97897561618e6683e51f451908d8d2 ("[PATCH v1 1/2] landlock: Add socket_autobind LSM hook to fix UDP autobind race")
-url: https://github.com/intel-lab-lkp/linux/commits/Beomseok-Kim/landlock-Add-socket_autobind-LSM-hook-to-fix-UDP-autobind-race/20261213-104809
-base: https://git.kernel.org/cgit/linux/kernel/git/shuah/linux-kselftest.git next
-patch link: https://lore.kernel.org/all/20261213014811.637568-2-dilddream31@gmail.com/
-patch subject: [PATCH v1 1/2] landlock: Add socket_autobind LSM hook to fix UDP autobind race
+commit: c8bcb2096e44252462bc5f5d83ae18c2f4e000cb ("settimeofday syscall") https://git.kernel.org/cgit/linux/kernel/git/thomas.weissschuh/linux.git b4/timekeeping-tz-update
 
-in testcase: kselftests
-version: kselftests-x86_64-0c96cc29d540-1_20261216
-with following parameters:
+in testcase: boot
 
-	group: landlock
-
-
-config: x86_64-rhel-9.4-kselftests
+config: i386-randconfig-013-20260625
 compiler: gcc-14
-test machine: 4 threads Intel(R) Xeon(R) CPU E3-1225 v5 @ 3.30GHz (Skylake) with 16G memory
+test machine: qemu-system-i386 -enable-kvm -cpu SandyBridge -smp 4 -m 4G
 
 (please refer to attached dmesg/kmsg for entire log/backtrace)
 
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
+If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/20261224091950.ba2f46a4-lkp@intel.com
+| Closes: https://lore.kernel.org/oe-lkp/20261224172812.6d59719a-lkp@intel.com
 
 
-# timeout set to 300
-# selftests: landlock: net_test
-# TAP version 13
-# 1..294
-# # Starting 294 tests from 62 test cases.
-# #  RUN           protocol.no_sandbox_with_ipv4_tcp1.bind ...
-# #            OK  protocol.no_sandbox_with_ipv4_tcp1.bind
-# ok 1 protocol.no_sandbox_with_ipv4_tcp1.bind
-# #  RUN           protocol.no_sandbox_with_ipv4_tcp1.connect ...
-# #            OK  protocol.no_sandbox_with_ipv4_tcp1.connect
-# ok 2 protocol.no_sandbox_with_ipv4_tcp1.connect
-# #  RUN           protocol.no_sandbox_with_ipv4_tcp1.bind_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv4_tcp1.bind_unspec
-# ok 3 protocol.no_sandbox_with_ipv4_tcp1.bind_unspec
-# #  RUN           protocol.no_sandbox_with_ipv4_tcp1.connect_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv4_tcp1.connect_unspec
-# ok 4 protocol.no_sandbox_with_ipv4_tcp1.connect_unspec
-# #  RUN           protocol.no_sandbox_with_ipv4_tcp1.tcp_fastopen ...
-# #            OK  protocol.no_sandbox_with_ipv4_tcp1.tcp_fastopen
-# ok 5 protocol.no_sandbox_with_ipv4_tcp1.tcp_fastopen
-# #  RUN           protocol.no_sandbox_with_ipv4_tcp1.sendmsg_stream ...
-# #            OK  protocol.no_sandbox_with_ipv4_tcp1.sendmsg_stream
-# ok 6 protocol.no_sandbox_with_ipv4_tcp1.sendmsg_stream
-# #  RUN           protocol.no_sandbox_with_ipv4_tcp1.sendmsg_dgram ...
-# #            OK  protocol.no_sandbox_with_ipv4_tcp1.sendmsg_dgram
-# ok 7 protocol.no_sandbox_with_ipv4_tcp1.sendmsg_dgram
-# #  RUN           protocol.no_sandbox_with_ipv4_tcp1.sendmsg_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv4_tcp1.sendmsg_unspec
-# ok 8 protocol.no_sandbox_with_ipv4_tcp1.sendmsg_unspec
-# #  RUN           protocol.no_sandbox_with_ipv4_tcp2.bind ...
-# #            OK  protocol.no_sandbox_with_ipv4_tcp2.bind
-# ok 9 protocol.no_sandbox_with_ipv4_tcp2.bind
-# #  RUN           protocol.no_sandbox_with_ipv4_tcp2.connect ...
-# #            OK  protocol.no_sandbox_with_ipv4_tcp2.connect
-# ok 10 protocol.no_sandbox_with_ipv4_tcp2.connect
-# #  RUN           protocol.no_sandbox_with_ipv4_tcp2.bind_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv4_tcp2.bind_unspec
-# ok 11 protocol.no_sandbox_with_ipv4_tcp2.bind_unspec
-# #  RUN           protocol.no_sandbox_with_ipv4_tcp2.connect_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv4_tcp2.connect_unspec
-# ok 12 protocol.no_sandbox_with_ipv4_tcp2.connect_unspec
-# #  RUN           protocol.no_sandbox_with_ipv4_tcp2.tcp_fastopen ...
-# #            OK  protocol.no_sandbox_with_ipv4_tcp2.tcp_fastopen
-# ok 13 protocol.no_sandbox_with_ipv4_tcp2.tcp_fastopen
-# #  RUN           protocol.no_sandbox_with_ipv4_tcp2.sendmsg_stream ...
-# #            OK  protocol.no_sandbox_with_ipv4_tcp2.sendmsg_stream
-# ok 14 protocol.no_sandbox_with_ipv4_tcp2.sendmsg_stream
-# #  RUN           protocol.no_sandbox_with_ipv4_tcp2.sendmsg_dgram ...
-# #            OK  protocol.no_sandbox_with_ipv4_tcp2.sendmsg_dgram
-# ok 15 protocol.no_sandbox_with_ipv4_tcp2.sendmsg_dgram
-# #  RUN           protocol.no_sandbox_with_ipv4_tcp2.sendmsg_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv4_tcp2.sendmsg_unspec
-# ok 16 protocol.no_sandbox_with_ipv4_tcp2.sendmsg_unspec
-# #  RUN           protocol.no_sandbox_with_ipv4_mptcp.bind ...
-# #            OK  protocol.no_sandbox_with_ipv4_mptcp.bind
-# ok 17 protocol.no_sandbox_with_ipv4_mptcp.bind
-# #  RUN           protocol.no_sandbox_with_ipv4_mptcp.connect ...
-# #            OK  protocol.no_sandbox_with_ipv4_mptcp.connect
-# ok 18 protocol.no_sandbox_with_ipv4_mptcp.connect
-# #  RUN           protocol.no_sandbox_with_ipv4_mptcp.bind_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv4_mptcp.bind_unspec
-# ok 19 protocol.no_sandbox_with_ipv4_mptcp.bind_unspec
-# #  RUN           protocol.no_sandbox_with_ipv4_mptcp.connect_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv4_mptcp.connect_unspec
-# ok 20 protocol.no_sandbox_with_ipv4_mptcp.connect_unspec
-# #  RUN           protocol.no_sandbox_with_ipv4_mptcp.tcp_fastopen ...
-# #            OK  protocol.no_sandbox_with_ipv4_mptcp.tcp_fastopen
-# ok 21 protocol.no_sandbox_with_ipv4_mptcp.tcp_fastopen
-# #  RUN           protocol.no_sandbox_with_ipv4_mptcp.sendmsg_stream ...
-# #            OK  protocol.no_sandbox_with_ipv4_mptcp.sendmsg_stream
-# ok 22 protocol.no_sandbox_with_ipv4_mptcp.sendmsg_stream
-# #  RUN           protocol.no_sandbox_with_ipv4_mptcp.sendmsg_dgram ...
-# #            OK  protocol.no_sandbox_with_ipv4_mptcp.sendmsg_dgram
-# ok 23 protocol.no_sandbox_with_ipv4_mptcp.sendmsg_dgram
-# #  RUN           protocol.no_sandbox_with_ipv4_mptcp.sendmsg_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv4_mptcp.sendmsg_unspec
-# ok 24 protocol.no_sandbox_with_ipv4_mptcp.sendmsg_unspec
-# #  RUN           protocol.no_sandbox_with_ipv6_tcp1.bind ...
-# #            OK  protocol.no_sandbox_with_ipv6_tcp1.bind
-# ok 25 protocol.no_sandbox_with_ipv6_tcp1.bind
-# #  RUN           protocol.no_sandbox_with_ipv6_tcp1.connect ...
-# #            OK  protocol.no_sandbox_with_ipv6_tcp1.connect
-# ok 26 protocol.no_sandbox_with_ipv6_tcp1.connect
-# #  RUN           protocol.no_sandbox_with_ipv6_tcp1.bind_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv6_tcp1.bind_unspec
-# ok 27 protocol.no_sandbox_with_ipv6_tcp1.bind_unspec
-# #  RUN           protocol.no_sandbox_with_ipv6_tcp1.connect_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv6_tcp1.connect_unspec
-# ok 28 protocol.no_sandbox_with_ipv6_tcp1.connect_unspec
-# #  RUN           protocol.no_sandbox_with_ipv6_tcp1.tcp_fastopen ...
-# #            OK  protocol.no_sandbox_with_ipv6_tcp1.tcp_fastopen
-# ok 29 protocol.no_sandbox_with_ipv6_tcp1.tcp_fastopen
-# #  RUN           protocol.no_sandbox_with_ipv6_tcp1.sendmsg_stream ...
-# #            OK  protocol.no_sandbox_with_ipv6_tcp1.sendmsg_stream
-# ok 30 protocol.no_sandbox_with_ipv6_tcp1.sendmsg_stream
-# #  RUN           protocol.no_sandbox_with_ipv6_tcp1.sendmsg_dgram ...
-# #            OK  protocol.no_sandbox_with_ipv6_tcp1.sendmsg_dgram
-# ok 31 protocol.no_sandbox_with_ipv6_tcp1.sendmsg_dgram
-# #  RUN           protocol.no_sandbox_with_ipv6_tcp1.sendmsg_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv6_tcp1.sendmsg_unspec
-# ok 32 protocol.no_sandbox_with_ipv6_tcp1.sendmsg_unspec
-# #  RUN           protocol.no_sandbox_with_ipv6_tcp2.bind ...
-# #            OK  protocol.no_sandbox_with_ipv6_tcp2.bind
-# ok 33 protocol.no_sandbox_with_ipv6_tcp2.bind
-# #  RUN           protocol.no_sandbox_with_ipv6_tcp2.connect ...
-# #            OK  protocol.no_sandbox_with_ipv6_tcp2.connect
-# ok 34 protocol.no_sandbox_with_ipv6_tcp2.connect
-# #  RUN           protocol.no_sandbox_with_ipv6_tcp2.bind_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv6_tcp2.bind_unspec
-# ok 35 protocol.no_sandbox_with_ipv6_tcp2.bind_unspec
-# #  RUN           protocol.no_sandbox_with_ipv6_tcp2.connect_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv6_tcp2.connect_unspec
-# ok 36 protocol.no_sandbox_with_ipv6_tcp2.connect_unspec
-# #  RUN           protocol.no_sandbox_with_ipv6_tcp2.tcp_fastopen ...
-# #            OK  protocol.no_sandbox_with_ipv6_tcp2.tcp_fastopen
-# ok 37 protocol.no_sandbox_with_ipv6_tcp2.tcp_fastopen
-# #  RUN           protocol.no_sandbox_with_ipv6_tcp2.sendmsg_stream ...
-# #            OK  protocol.no_sandbox_with_ipv6_tcp2.sendmsg_stream
-# ok 38 protocol.no_sandbox_with_ipv6_tcp2.sendmsg_stream
-# #  RUN           protocol.no_sandbox_with_ipv6_tcp2.sendmsg_dgram ...
-# #            OK  protocol.no_sandbox_with_ipv6_tcp2.sendmsg_dgram
-# ok 39 protocol.no_sandbox_with_ipv6_tcp2.sendmsg_dgram
-# #  RUN           protocol.no_sandbox_with_ipv6_tcp2.sendmsg_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv6_tcp2.sendmsg_unspec
-# ok 40 protocol.no_sandbox_with_ipv6_tcp2.sendmsg_unspec
-# #  RUN           protocol.no_sandbox_with_ipv6_mptcp.bind ...
-# #            OK  protocol.no_sandbox_with_ipv6_mptcp.bind
-# ok 41 protocol.no_sandbox_with_ipv6_mptcp.bind
-# #  RUN           protocol.no_sandbox_with_ipv6_mptcp.connect ...
-# #            OK  protocol.no_sandbox_with_ipv6_mptcp.connect
-# ok 42 protocol.no_sandbox_with_ipv6_mptcp.connect
-# #  RUN           protocol.no_sandbox_with_ipv6_mptcp.bind_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv6_mptcp.bind_unspec
-# ok 43 protocol.no_sandbox_with_ipv6_mptcp.bind_unspec
-# #  RUN           protocol.no_sandbox_with_ipv6_mptcp.connect_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv6_mptcp.connect_unspec
-# ok 44 protocol.no_sandbox_with_ipv6_mptcp.connect_unspec
-# #  RUN           protocol.no_sandbox_with_ipv6_mptcp.tcp_fastopen ...
-# #            OK  protocol.no_sandbox_with_ipv6_mptcp.tcp_fastopen
-# ok 45 protocol.no_sandbox_with_ipv6_mptcp.tcp_fastopen
-# #  RUN           protocol.no_sandbox_with_ipv6_mptcp.sendmsg_stream ...
-# #            OK  protocol.no_sandbox_with_ipv6_mptcp.sendmsg_stream
-# ok 46 protocol.no_sandbox_with_ipv6_mptcp.sendmsg_stream
-# #  RUN           protocol.no_sandbox_with_ipv6_mptcp.sendmsg_dgram ...
-# #            OK  protocol.no_sandbox_with_ipv6_mptcp.sendmsg_dgram
-# ok 47 protocol.no_sandbox_with_ipv6_mptcp.sendmsg_dgram
-# #  RUN           protocol.no_sandbox_with_ipv6_mptcp.sendmsg_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv6_mptcp.sendmsg_unspec
-# ok 48 protocol.no_sandbox_with_ipv6_mptcp.sendmsg_unspec
-# #  RUN           protocol.no_sandbox_with_ipv4_udp.bind ...
-# #            OK  protocol.no_sandbox_with_ipv4_udp.bind
-# ok 49 protocol.no_sandbox_with_ipv4_udp.bind
-# #  RUN           protocol.no_sandbox_with_ipv4_udp.connect ...
-# #            OK  protocol.no_sandbox_with_ipv4_udp.connect
-# ok 50 protocol.no_sandbox_with_ipv4_udp.connect
-# #  RUN           protocol.no_sandbox_with_ipv4_udp.bind_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv4_udp.bind_unspec
-# ok 51 protocol.no_sandbox_with_ipv4_udp.bind_unspec
-# #  RUN           protocol.no_sandbox_with_ipv4_udp.connect_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv4_udp.connect_unspec
-# ok 52 protocol.no_sandbox_with_ipv4_udp.connect_unspec
-# #  RUN           protocol.no_sandbox_with_ipv4_udp.tcp_fastopen ...
-# #            OK  protocol.no_sandbox_with_ipv4_udp.tcp_fastopen
-# ok 53 protocol.no_sandbox_with_ipv4_udp.tcp_fastopen
-# #  RUN           protocol.no_sandbox_with_ipv4_udp.sendmsg_stream ...
-# #            OK  protocol.no_sandbox_with_ipv4_udp.sendmsg_stream
-# ok 54 protocol.no_sandbox_with_ipv4_udp.sendmsg_stream
-# #  RUN           protocol.no_sandbox_with_ipv4_udp.sendmsg_dgram ...
-# #            OK  protocol.no_sandbox_with_ipv4_udp.sendmsg_dgram
-# ok 55 protocol.no_sandbox_with_ipv4_udp.sendmsg_dgram
-# #  RUN           protocol.no_sandbox_with_ipv4_udp.sendmsg_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv4_udp.sendmsg_unspec
-# ok 56 protocol.no_sandbox_with_ipv4_udp.sendmsg_unspec
-# #  RUN           protocol.no_sandbox_with_ipv6_udp.bind ...
-# #            OK  protocol.no_sandbox_with_ipv6_udp.bind
-# ok 57 protocol.no_sandbox_with_ipv6_udp.bind
-# #  RUN           protocol.no_sandbox_with_ipv6_udp.connect ...
-# #            OK  protocol.no_sandbox_with_ipv6_udp.connect
-# ok 58 protocol.no_sandbox_with_ipv6_udp.connect
-# #  RUN           protocol.no_sandbox_with_ipv6_udp.bind_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv6_udp.bind_unspec
-# ok 59 protocol.no_sandbox_with_ipv6_udp.bind_unspec
-# #  RUN           protocol.no_sandbox_with_ipv6_udp.connect_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv6_udp.connect_unspec
-# ok 60 protocol.no_sandbox_with_ipv6_udp.connect_unspec
-# #  RUN           protocol.no_sandbox_with_ipv6_udp.tcp_fastopen ...
-# #            OK  protocol.no_sandbox_with_ipv6_udp.tcp_fastopen
-# ok 61 protocol.no_sandbox_with_ipv6_udp.tcp_fastopen
-# #  RUN           protocol.no_sandbox_with_ipv6_udp.sendmsg_stream ...
-# #            OK  protocol.no_sandbox_with_ipv6_udp.sendmsg_stream
-# ok 62 protocol.no_sandbox_with_ipv6_udp.sendmsg_stream
-# #  RUN           protocol.no_sandbox_with_ipv6_udp.sendmsg_dgram ...
-# #            OK  protocol.no_sandbox_with_ipv6_udp.sendmsg_dgram
-# ok 63 protocol.no_sandbox_with_ipv6_udp.sendmsg_dgram
-# #  RUN           protocol.no_sandbox_with_ipv6_udp.sendmsg_unspec ...
-# #            OK  protocol.no_sandbox_with_ipv6_udp.sendmsg_unspec
-# ok 64 protocol.no_sandbox_with_ipv6_udp.sendmsg_unspec
-# #  RUN           protocol.no_sandbox_with_unix_stream.bind ...
-# #            OK  protocol.no_sandbox_with_unix_stream.bind
-# ok 65 protocol.no_sandbox_with_unix_stream.bind
-# #  RUN           protocol.no_sandbox_with_unix_stream.connect ...
-# #            OK  protocol.no_sandbox_with_unix_stream.connect
-# ok 66 protocol.no_sandbox_with_unix_stream.connect
-# #  RUN           protocol.no_sandbox_with_unix_stream.bind_unspec ...
-# #            OK  protocol.no_sandbox_with_unix_stream.bind_unspec
-# ok 67 protocol.no_sandbox_with_unix_stream.bind_unspec
-# #  RUN           protocol.no_sandbox_with_unix_stream.connect_unspec ...
-# #            OK  protocol.no_sandbox_with_unix_stream.connect_unspec
-# ok 68 protocol.no_sandbox_with_unix_stream.connect_unspec
-# #  RUN           protocol.no_sandbox_with_unix_stream.tcp_fastopen ...
-# #            OK  protocol.no_sandbox_with_unix_stream.tcp_fastopen
-# ok 69 protocol.no_sandbox_with_unix_stream.tcp_fastopen
-# #  RUN           protocol.no_sandbox_with_unix_stream.sendmsg_stream ...
-# #            OK  protocol.no_sandbox_with_unix_stream.sendmsg_stream
-# ok 70 protocol.no_sandbox_with_unix_stream.sendmsg_stream
-# #  RUN           protocol.no_sandbox_with_unix_stream.sendmsg_dgram ...
-# #            OK  protocol.no_sandbox_with_unix_stream.sendmsg_dgram
-# ok 71 protocol.no_sandbox_with_unix_stream.sendmsg_dgram
-# #  RUN           protocol.no_sandbox_with_unix_stream.sendmsg_unspec ...
-# #            OK  protocol.no_sandbox_with_unix_stream.sendmsg_unspec
-# ok 72 protocol.no_sandbox_with_unix_stream.sendmsg_unspec
-# #  RUN           protocol.no_sandbox_with_unix_datagram.bind ...
-# #            OK  protocol.no_sandbox_with_unix_datagram.bind
-# ok 73 protocol.no_sandbox_with_unix_datagram.bind
-# #  RUN           protocol.no_sandbox_with_unix_datagram.connect ...
-# #            OK  protocol.no_sandbox_with_unix_datagram.connect
-# ok 74 protocol.no_sandbox_with_unix_datagram.connect
-# #  RUN           protocol.no_sandbox_with_unix_datagram.bind_unspec ...
-# #            OK  protocol.no_sandbox_with_unix_datagram.bind_unspec
-# ok 75 protocol.no_sandbox_with_unix_datagram.bind_unspec
-# #  RUN           protocol.no_sandbox_with_unix_datagram.connect_unspec ...
-# #            OK  protocol.no_sandbox_with_unix_datagram.connect_unspec
-# ok 76 protocol.no_sandbox_with_unix_datagram.connect_unspec
-# #  RUN           protocol.no_sandbox_with_unix_datagram.tcp_fastopen ...
-# #            OK  protocol.no_sandbox_with_unix_datagram.tcp_fastopen
-# ok 77 protocol.no_sandbox_with_unix_datagram.tcp_fastopen
-# #  RUN           protocol.no_sandbox_with_unix_datagram.sendmsg_stream ...
-# #            OK  protocol.no_sandbox_with_unix_datagram.sendmsg_stream
-# ok 78 protocol.no_sandbox_with_unix_datagram.sendmsg_stream
-# #  RUN           protocol.no_sandbox_with_unix_datagram.sendmsg_dgram ...
-# #            OK  protocol.no_sandbox_with_unix_datagram.sendmsg_dgram
-# ok 79 protocol.no_sandbox_with_unix_datagram.sendmsg_dgram
-# #  RUN           protocol.no_sandbox_with_unix_datagram.sendmsg_unspec ...
-# #            OK  protocol.no_sandbox_with_unix_datagram.sendmsg_unspec
-# ok 80 protocol.no_sandbox_with_unix_datagram.sendmsg_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv4_tcp1.bind ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_tcp1.bind
-# ok 81 protocol.tcp_sandbox_with_ipv4_tcp1.bind
-# #  RUN           protocol.tcp_sandbox_with_ipv4_tcp1.connect ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_tcp1.connect
-# ok 82 protocol.tcp_sandbox_with_ipv4_tcp1.connect
-# #  RUN           protocol.tcp_sandbox_with_ipv4_tcp1.bind_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_tcp1.bind_unspec
-# ok 83 protocol.tcp_sandbox_with_ipv4_tcp1.bind_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv4_tcp1.connect_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_tcp1.connect_unspec
-# ok 84 protocol.tcp_sandbox_with_ipv4_tcp1.connect_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv4_tcp1.tcp_fastopen ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_tcp1.tcp_fastopen
-# ok 85 protocol.tcp_sandbox_with_ipv4_tcp1.tcp_fastopen
-# #  RUN           protocol.tcp_sandbox_with_ipv4_tcp1.sendmsg_stream ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_tcp1.sendmsg_stream
-# ok 86 protocol.tcp_sandbox_with_ipv4_tcp1.sendmsg_stream
-# #  RUN           protocol.tcp_sandbox_with_ipv4_tcp1.sendmsg_dgram ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_tcp1.sendmsg_dgram
-# ok 87 protocol.tcp_sandbox_with_ipv4_tcp1.sendmsg_dgram
-# #  RUN           protocol.tcp_sandbox_with_ipv4_tcp1.sendmsg_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_tcp1.sendmsg_unspec
-# ok 88 protocol.tcp_sandbox_with_ipv4_tcp1.sendmsg_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv4_tcp2.bind ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_tcp2.bind
-# ok 89 protocol.tcp_sandbox_with_ipv4_tcp2.bind
-# #  RUN           protocol.tcp_sandbox_with_ipv4_tcp2.connect ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_tcp2.connect
-# ok 90 protocol.tcp_sandbox_with_ipv4_tcp2.connect
-# #  RUN           protocol.tcp_sandbox_with_ipv4_tcp2.bind_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_tcp2.bind_unspec
-# ok 91 protocol.tcp_sandbox_with_ipv4_tcp2.bind_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv4_tcp2.connect_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_tcp2.connect_unspec
-# ok 92 protocol.tcp_sandbox_with_ipv4_tcp2.connect_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv4_tcp2.tcp_fastopen ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_tcp2.tcp_fastopen
-# ok 93 protocol.tcp_sandbox_with_ipv4_tcp2.tcp_fastopen
-# #  RUN           protocol.tcp_sandbox_with_ipv4_tcp2.sendmsg_stream ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_tcp2.sendmsg_stream
-# ok 94 protocol.tcp_sandbox_with_ipv4_tcp2.sendmsg_stream
-# #  RUN           protocol.tcp_sandbox_with_ipv4_tcp2.sendmsg_dgram ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_tcp2.sendmsg_dgram
-# ok 95 protocol.tcp_sandbox_with_ipv4_tcp2.sendmsg_dgram
-# #  RUN           protocol.tcp_sandbox_with_ipv4_tcp2.sendmsg_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_tcp2.sendmsg_unspec
-# ok 96 protocol.tcp_sandbox_with_ipv4_tcp2.sendmsg_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv4_mptcp.bind ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_mptcp.bind
-# ok 97 protocol.tcp_sandbox_with_ipv4_mptcp.bind
-# #  RUN           protocol.tcp_sandbox_with_ipv4_mptcp.connect ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_mptcp.connect
-# ok 98 protocol.tcp_sandbox_with_ipv4_mptcp.connect
-# #  RUN           protocol.tcp_sandbox_with_ipv4_mptcp.bind_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_mptcp.bind_unspec
-# ok 99 protocol.tcp_sandbox_with_ipv4_mptcp.bind_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv4_mptcp.connect_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_mptcp.connect_unspec
-# ok 100 protocol.tcp_sandbox_with_ipv4_mptcp.connect_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv4_mptcp.tcp_fastopen ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_mptcp.tcp_fastopen
-# ok 101 protocol.tcp_sandbox_with_ipv4_mptcp.tcp_fastopen
-# #  RUN           protocol.tcp_sandbox_with_ipv4_mptcp.sendmsg_stream ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_mptcp.sendmsg_stream
-# ok 102 protocol.tcp_sandbox_with_ipv4_mptcp.sendmsg_stream
-# #  RUN           protocol.tcp_sandbox_with_ipv4_mptcp.sendmsg_dgram ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_mptcp.sendmsg_dgram
-# ok 103 protocol.tcp_sandbox_with_ipv4_mptcp.sendmsg_dgram
-# #  RUN           protocol.tcp_sandbox_with_ipv4_mptcp.sendmsg_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_mptcp.sendmsg_unspec
-# ok 104 protocol.tcp_sandbox_with_ipv4_mptcp.sendmsg_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv6_tcp1.bind ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_tcp1.bind
-# ok 105 protocol.tcp_sandbox_with_ipv6_tcp1.bind
-# #  RUN           protocol.tcp_sandbox_with_ipv6_tcp1.connect ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_tcp1.connect
-# ok 106 protocol.tcp_sandbox_with_ipv6_tcp1.connect
-# #  RUN           protocol.tcp_sandbox_with_ipv6_tcp1.bind_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_tcp1.bind_unspec
-# ok 107 protocol.tcp_sandbox_with_ipv6_tcp1.bind_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv6_tcp1.connect_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_tcp1.connect_unspec
-# ok 108 protocol.tcp_sandbox_with_ipv6_tcp1.connect_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv6_tcp1.tcp_fastopen ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_tcp1.tcp_fastopen
-# ok 109 protocol.tcp_sandbox_with_ipv6_tcp1.tcp_fastopen
-# #  RUN           protocol.tcp_sandbox_with_ipv6_tcp1.sendmsg_stream ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_tcp1.sendmsg_stream
-# ok 110 protocol.tcp_sandbox_with_ipv6_tcp1.sendmsg_stream
-# #  RUN           protocol.tcp_sandbox_with_ipv6_tcp1.sendmsg_dgram ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_tcp1.sendmsg_dgram
-# ok 111 protocol.tcp_sandbox_with_ipv6_tcp1.sendmsg_dgram
-# #  RUN           protocol.tcp_sandbox_with_ipv6_tcp1.sendmsg_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_tcp1.sendmsg_unspec
-# ok 112 protocol.tcp_sandbox_with_ipv6_tcp1.sendmsg_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv6_tcp2.bind ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_tcp2.bind
-# ok 113 protocol.tcp_sandbox_with_ipv6_tcp2.bind
-# #  RUN           protocol.tcp_sandbox_with_ipv6_tcp2.connect ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_tcp2.connect
-# ok 114 protocol.tcp_sandbox_with_ipv6_tcp2.connect
-# #  RUN           protocol.tcp_sandbox_with_ipv6_tcp2.bind_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_tcp2.bind_unspec
-# ok 115 protocol.tcp_sandbox_with_ipv6_tcp2.bind_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv6_tcp2.connect_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_tcp2.connect_unspec
-# ok 116 protocol.tcp_sandbox_with_ipv6_tcp2.connect_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv6_tcp2.tcp_fastopen ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_tcp2.tcp_fastopen
-# ok 117 protocol.tcp_sandbox_with_ipv6_tcp2.tcp_fastopen
-# #  RUN           protocol.tcp_sandbox_with_ipv6_tcp2.sendmsg_stream ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_tcp2.sendmsg_stream
-# ok 118 protocol.tcp_sandbox_with_ipv6_tcp2.sendmsg_stream
-# #  RUN           protocol.tcp_sandbox_with_ipv6_tcp2.sendmsg_dgram ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_tcp2.sendmsg_dgram
-# ok 119 protocol.tcp_sandbox_with_ipv6_tcp2.sendmsg_dgram
-# #  RUN           protocol.tcp_sandbox_with_ipv6_tcp2.sendmsg_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_tcp2.sendmsg_unspec
-# ok 120 protocol.tcp_sandbox_with_ipv6_tcp2.sendmsg_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv6_mptcp.bind ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_mptcp.bind
-# ok 121 protocol.tcp_sandbox_with_ipv6_mptcp.bind
-# #  RUN           protocol.tcp_sandbox_with_ipv6_mptcp.connect ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_mptcp.connect
-# ok 122 protocol.tcp_sandbox_with_ipv6_mptcp.connect
-# #  RUN           protocol.tcp_sandbox_with_ipv6_mptcp.bind_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_mptcp.bind_unspec
-# ok 123 protocol.tcp_sandbox_with_ipv6_mptcp.bind_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv6_mptcp.connect_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_mptcp.connect_unspec
-# ok 124 protocol.tcp_sandbox_with_ipv6_mptcp.connect_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv6_mptcp.tcp_fastopen ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_mptcp.tcp_fastopen
-# ok 125 protocol.tcp_sandbox_with_ipv6_mptcp.tcp_fastopen
-# #  RUN           protocol.tcp_sandbox_with_ipv6_mptcp.sendmsg_stream ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_mptcp.sendmsg_stream
-# ok 126 protocol.tcp_sandbox_with_ipv6_mptcp.sendmsg_stream
-# #  RUN           protocol.tcp_sandbox_with_ipv6_mptcp.sendmsg_dgram ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_mptcp.sendmsg_dgram
-# ok 127 protocol.tcp_sandbox_with_ipv6_mptcp.sendmsg_dgram
-# #  RUN           protocol.tcp_sandbox_with_ipv6_mptcp.sendmsg_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_mptcp.sendmsg_unspec
-# ok 128 protocol.tcp_sandbox_with_ipv6_mptcp.sendmsg_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv4_udp.bind ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_udp.bind
-# ok 129 protocol.tcp_sandbox_with_ipv4_udp.bind
-# #  RUN           protocol.tcp_sandbox_with_ipv4_udp.connect ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_udp.connect
-# ok 130 protocol.tcp_sandbox_with_ipv4_udp.connect
-# #  RUN           protocol.tcp_sandbox_with_ipv4_udp.bind_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_udp.bind_unspec
-# ok 131 protocol.tcp_sandbox_with_ipv4_udp.bind_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv4_udp.connect_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_udp.connect_unspec
-# ok 132 protocol.tcp_sandbox_with_ipv4_udp.connect_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv4_udp.tcp_fastopen ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_udp.tcp_fastopen
-# ok 133 protocol.tcp_sandbox_with_ipv4_udp.tcp_fastopen
-# #  RUN           protocol.tcp_sandbox_with_ipv4_udp.sendmsg_stream ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_udp.sendmsg_stream
-# ok 134 protocol.tcp_sandbox_with_ipv4_udp.sendmsg_stream
-# #  RUN           protocol.tcp_sandbox_with_ipv4_udp.sendmsg_dgram ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_udp.sendmsg_dgram
-# ok 135 protocol.tcp_sandbox_with_ipv4_udp.sendmsg_dgram
-# #  RUN           protocol.tcp_sandbox_with_ipv4_udp.sendmsg_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv4_udp.sendmsg_unspec
-# ok 136 protocol.tcp_sandbox_with_ipv4_udp.sendmsg_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv6_udp.bind ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_udp.bind
-# ok 137 protocol.tcp_sandbox_with_ipv6_udp.bind
-# #  RUN           protocol.tcp_sandbox_with_ipv6_udp.connect ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_udp.connect
-# ok 138 protocol.tcp_sandbox_with_ipv6_udp.connect
-# #  RUN           protocol.tcp_sandbox_with_ipv6_udp.bind_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_udp.bind_unspec
-# ok 139 protocol.tcp_sandbox_with_ipv6_udp.bind_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv6_udp.connect_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_udp.connect_unspec
-# ok 140 protocol.tcp_sandbox_with_ipv6_udp.connect_unspec
-# #  RUN           protocol.tcp_sandbox_with_ipv6_udp.tcp_fastopen ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_udp.tcp_fastopen
-# ok 141 protocol.tcp_sandbox_with_ipv6_udp.tcp_fastopen
-# #  RUN           protocol.tcp_sandbox_with_ipv6_udp.sendmsg_stream ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_udp.sendmsg_stream
-# ok 142 protocol.tcp_sandbox_with_ipv6_udp.sendmsg_stream
-# #  RUN           protocol.tcp_sandbox_with_ipv6_udp.sendmsg_dgram ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_udp.sendmsg_dgram
-# ok 143 protocol.tcp_sandbox_with_ipv6_udp.sendmsg_dgram
-# #  RUN           protocol.tcp_sandbox_with_ipv6_udp.sendmsg_unspec ...
-# #            OK  protocol.tcp_sandbox_with_ipv6_udp.sendmsg_unspec
-# ok 144 protocol.tcp_sandbox_with_ipv6_udp.sendmsg_unspec
-# #  RUN           protocol.tcp_sandbox_with_unix_stream.bind ...
-# #            OK  protocol.tcp_sandbox_with_unix_stream.bind
-# ok 145 protocol.tcp_sandbox_with_unix_stream.bind
-# #  RUN           protocol.tcp_sandbox_with_unix_stream.connect ...
-# #            OK  protocol.tcp_sandbox_with_unix_stream.connect
-# ok 146 protocol.tcp_sandbox_with_unix_stream.connect
-# #  RUN           protocol.tcp_sandbox_with_unix_stream.bind_unspec ...
-# #            OK  protocol.tcp_sandbox_with_unix_stream.bind_unspec
-# ok 147 protocol.tcp_sandbox_with_unix_stream.bind_unspec
-# #  RUN           protocol.tcp_sandbox_with_unix_stream.connect_unspec ...
-# #            OK  protocol.tcp_sandbox_with_unix_stream.connect_unspec
-# ok 148 protocol.tcp_sandbox_with_unix_stream.connect_unspec
-# #  RUN           protocol.tcp_sandbox_with_unix_stream.tcp_fastopen ...
-# #            OK  protocol.tcp_sandbox_with_unix_stream.tcp_fastopen
-# ok 149 protocol.tcp_sandbox_with_unix_stream.tcp_fastopen
-# #  RUN           protocol.tcp_sandbox_with_unix_stream.sendmsg_stream ...
-# #            OK  protocol.tcp_sandbox_with_unix_stream.sendmsg_stream
-# ok 150 protocol.tcp_sandbox_with_unix_stream.sendmsg_stream
-# #  RUN           protocol.tcp_sandbox_with_unix_stream.sendmsg_dgram ...
-# #            OK  protocol.tcp_sandbox_with_unix_stream.sendmsg_dgram
-# ok 151 protocol.tcp_sandbox_with_unix_stream.sendmsg_dgram
-# #  RUN           protocol.tcp_sandbox_with_unix_stream.sendmsg_unspec ...
-# #            OK  protocol.tcp_sandbox_with_unix_stream.sendmsg_unspec
-# ok 152 protocol.tcp_sandbox_with_unix_stream.sendmsg_unspec
-# #  RUN           protocol.tcp_sandbox_with_unix_datagram.bind ...
-# #            OK  protocol.tcp_sandbox_with_unix_datagram.bind
-# ok 153 protocol.tcp_sandbox_with_unix_datagram.bind
-# #  RUN           protocol.tcp_sandbox_with_unix_datagram.connect ...
-# #            OK  protocol.tcp_sandbox_with_unix_datagram.connect
-# ok 154 protocol.tcp_sandbox_with_unix_datagram.connect
-# #  RUN           protocol.tcp_sandbox_with_unix_datagram.bind_unspec ...
-# #            OK  protocol.tcp_sandbox_with_unix_datagram.bind_unspec
-# ok 155 protocol.tcp_sandbox_with_unix_datagram.bind_unspec
-# #  RUN           protocol.tcp_sandbox_with_unix_datagram.connect_unspec ...
-# #            OK  protocol.tcp_sandbox_with_unix_datagram.connect_unspec
-# ok 156 protocol.tcp_sandbox_with_unix_datagram.connect_unspec
-# #  RUN           protocol.tcp_sandbox_with_unix_datagram.tcp_fastopen ...
-# #            OK  protocol.tcp_sandbox_with_unix_datagram.tcp_fastopen
-# ok 157 protocol.tcp_sandbox_with_unix_datagram.tcp_fastopen
-# #  RUN           protocol.tcp_sandbox_with_unix_datagram.sendmsg_stream ...
-# #            OK  protocol.tcp_sandbox_with_unix_datagram.sendmsg_stream
-# ok 158 protocol.tcp_sandbox_with_unix_datagram.sendmsg_stream
-# #  RUN           protocol.tcp_sandbox_with_unix_datagram.sendmsg_dgram ...
-# #            OK  protocol.tcp_sandbox_with_unix_datagram.sendmsg_dgram
-# ok 159 protocol.tcp_sandbox_with_unix_datagram.sendmsg_dgram
-# #  RUN           protocol.tcp_sandbox_with_unix_datagram.sendmsg_unspec ...
-# #            OK  protocol.tcp_sandbox_with_unix_datagram.sendmsg_unspec
-# ok 160 protocol.tcp_sandbox_with_unix_datagram.sendmsg_unspec
-# #  RUN           protocol.udp_sandbox_with_ipv4_udp1.bind ...
-# #            OK  protocol.udp_sandbox_with_ipv4_udp1.bind
-# ok 161 protocol.udp_sandbox_with_ipv4_udp1.bind
-# #  RUN           protocol.udp_sandbox_with_ipv4_udp1.connect ...
-# #            OK  protocol.udp_sandbox_with_ipv4_udp1.connect
-# ok 162 protocol.udp_sandbox_with_ipv4_udp1.connect
-# #  RUN           protocol.udp_sandbox_with_ipv4_udp1.bind_unspec ...
-# #            OK  protocol.udp_sandbox_with_ipv4_udp1.bind_unspec
-# ok 163 protocol.udp_sandbox_with_ipv4_udp1.bind_unspec
-# #  RUN           protocol.udp_sandbox_with_ipv4_udp1.connect_unspec ...
-# #            OK  protocol.udp_sandbox_with_ipv4_udp1.connect_unspec
-# ok 164 protocol.udp_sandbox_with_ipv4_udp1.connect_unspec
-# #  RUN           protocol.udp_sandbox_with_ipv4_udp1.tcp_fastopen ...
-# #            OK  protocol.udp_sandbox_with_ipv4_udp1.tcp_fastopen
-# ok 165 protocol.udp_sandbox_with_ipv4_udp1.tcp_fastopen
-# #  RUN           protocol.udp_sandbox_with_ipv4_udp1.sendmsg_stream ...
-# #            OK  protocol.udp_sandbox_with_ipv4_udp1.sendmsg_stream
-# ok 166 protocol.udp_sandbox_with_ipv4_udp1.sendmsg_stream
-# #  RUN           protocol.udp_sandbox_with_ipv4_udp1.sendmsg_dgram ...
-# #            OK  protocol.udp_sandbox_with_ipv4_udp1.sendmsg_dgram
-# ok 167 protocol.udp_sandbox_with_ipv4_udp1.sendmsg_dgram
-# #  RUN           protocol.udp_sandbox_with_ipv4_udp1.sendmsg_unspec ...
-# #            OK  protocol.udp_sandbox_with_ipv4_udp1.sendmsg_unspec
-# ok 168 protocol.udp_sandbox_with_ipv4_udp1.sendmsg_unspec
-# #  RUN           protocol.udp_sandbox_with_ipv4_udp2.bind ...
-# #            OK  protocol.udp_sandbox_with_ipv4_udp2.bind
-# ok 169 protocol.udp_sandbox_with_ipv4_udp2.bind
-# #  RUN           protocol.udp_sandbox_with_ipv4_udp2.connect ...
-# #            OK  protocol.udp_sandbox_with_ipv4_udp2.connect
-# ok 170 protocol.udp_sandbox_with_ipv4_udp2.connect
-# #  RUN           protocol.udp_sandbox_with_ipv4_udp2.bind_unspec ...
-# #            OK  protocol.udp_sandbox_with_ipv4_udp2.bind_unspec
-# ok 171 protocol.udp_sandbox_with_ipv4_udp2.bind_unspec
-# #  RUN           protocol.udp_sandbox_with_ipv4_udp2.connect_unspec ...
-# #            OK  protocol.udp_sandbox_with_ipv4_udp2.connect_unspec
-# ok 172 protocol.udp_sandbox_with_ipv4_udp2.connect_unspec
-# #  RUN           protocol.udp_sandbox_with_ipv4_udp2.tcp_fastopen ...
-# #            OK  protocol.udp_sandbox_with_ipv4_udp2.tcp_fastopen
-# ok 173 protocol.udp_sandbox_with_ipv4_udp2.tcp_fastopen
-# #  RUN           protocol.udp_sandbox_with_ipv4_udp2.sendmsg_stream ...
-# #            OK  protocol.udp_sandbox_with_ipv4_udp2.sendmsg_stream
-# ok 174 protocol.udp_sandbox_with_ipv4_udp2.sendmsg_stream
-# #  RUN           protocol.udp_sandbox_with_ipv4_udp2.sendmsg_dgram ...
-# #            OK  protocol.udp_sandbox_with_ipv4_udp2.sendmsg_dgram
-# ok 175 protocol.udp_sandbox_with_ipv4_udp2.sendmsg_dgram
-# #  RUN           protocol.udp_sandbox_with_ipv4_udp2.sendmsg_unspec ...
-# #            OK  protocol.udp_sandbox_with_ipv4_udp2.sendmsg_unspec
-# ok 176 protocol.udp_sandbox_with_ipv4_udp2.sendmsg_unspec
-# #  RUN           protocol.udp_sandbox_with_ipv6_udp1.bind ...
-# #            OK  protocol.udp_sandbox_with_ipv6_udp1.bind
-# ok 177 protocol.udp_sandbox_with_ipv6_udp1.bind
-# #  RUN           protocol.udp_sandbox_with_ipv6_udp1.connect ...
-# #            OK  protocol.udp_sandbox_with_ipv6_udp1.connect
-# ok 178 protocol.udp_sandbox_with_ipv6_udp1.connect
-# #  RUN           protocol.udp_sandbox_with_ipv6_udp1.bind_unspec ...
-# #            OK  protocol.udp_sandbox_with_ipv6_udp1.bind_unspec
-# ok 179 protocol.udp_sandbox_with_ipv6_udp1.bind_unspec
-# #  RUN           protocol.udp_sandbox_with_ipv6_udp1.connect_unspec ...
-# #            OK  protocol.udp_sandbox_with_ipv6_udp1.connect_unspec
-# ok 180 protocol.udp_sandbox_with_ipv6_udp1.connect_unspec
-# #  RUN           protocol.udp_sandbox_with_ipv6_udp1.tcp_fastopen ...
-# #            OK  protocol.udp_sandbox_with_ipv6_udp1.tcp_fastopen
-# ok 181 protocol.udp_sandbox_with_ipv6_udp1.tcp_fastopen
-# #  RUN           protocol.udp_sandbox_with_ipv6_udp1.sendmsg_stream ...
-# #            OK  protocol.udp_sandbox_with_ipv6_udp1.sendmsg_stream
-# ok 182 protocol.udp_sandbox_with_ipv6_udp1.sendmsg_stream
-# #  RUN           protocol.udp_sandbox_with_ipv6_udp1.sendmsg_dgram ...
-# # net_test.c:395:sendmsg_dgram:Expected -EACCES (-13) == ret (-11)
-# # net_test.c:1614:sendmsg_dgram:Expected 0 (0) == test_sendmsg(_metadata, &variant->prot, client_fd, srv0_fd, &self->srv0, restricted, false) (-1)
-# # net_test.c:1646:sendmsg_dgram:Expected EXIT_SUCCESS (0) == WEXITSTATUS(status) (1)
-# # net_test.c:1681:sendmsg_dgram:Expected EXIT_SUCCESS (0) == WEXITSTATUS(status) (1)
-# # sendmsg_dgram: Test failed
-# #          FAIL  protocol.udp_sandbox_with_ipv6_udp1.sendmsg_dgram
-# not ok 183 protocol.udp_sandbox_with_ipv6_udp1.sendmsg_dgram
-# #  RUN           protocol.udp_sandbox_with_ipv6_udp1.sendmsg_unspec ...
-# #            OK  protocol.udp_sandbox_with_ipv6_udp1.sendmsg_unspec
-# ok 184 protocol.udp_sandbox_with_ipv6_udp1.sendmsg_unspec
-# #  RUN           protocol.udp_sandbox_with_ipv6_udp2.bind ...
-# #            OK  protocol.udp_sandbox_with_ipv6_udp2.bind
-# ok 185 protocol.udp_sandbox_with_ipv6_udp2.bind
-# #  RUN           protocol.udp_sandbox_with_ipv6_udp2.connect ...
-# #            OK  protocol.udp_sandbox_with_ipv6_udp2.connect
-# ok 186 protocol.udp_sandbox_with_ipv6_udp2.connect
-# #  RUN           protocol.udp_sandbox_with_ipv6_udp2.bind_unspec ...
-# #            OK  protocol.udp_sandbox_with_ipv6_udp2.bind_unspec
-# ok 187 protocol.udp_sandbox_with_ipv6_udp2.bind_unspec
-# #  RUN           protocol.udp_sandbox_with_ipv6_udp2.connect_unspec ...
-# #            OK  protocol.udp_sandbox_with_ipv6_udp2.connect_unspec
-# ok 188 protocol.udp_sandbox_with_ipv6_udp2.connect_unspec
-# #  RUN           protocol.udp_sandbox_with_ipv6_udp2.tcp_fastopen ...
-# #            OK  protocol.udp_sandbox_with_ipv6_udp2.tcp_fastopen
-# ok 189 protocol.udp_sandbox_with_ipv6_udp2.tcp_fastopen
-# #  RUN           protocol.udp_sandbox_with_ipv6_udp2.sendmsg_stream ...
-# #            OK  protocol.udp_sandbox_with_ipv6_udp2.sendmsg_stream
-# ok 190 protocol.udp_sandbox_with_ipv6_udp2.sendmsg_stream
-# #  RUN           protocol.udp_sandbox_with_ipv6_udp2.sendmsg_dgram ...
-# # net_test.c:395:sendmsg_dgram:Expected -EACCES (-13) == ret (-11)
-# # net_test.c:1614:sendmsg_dgram:Expected 0 (0) == test_sendmsg(_metadata, &variant->prot, client_fd, srv0_fd, &self->srv0, restricted, false) (-1)
-# # net_test.c:1646:sendmsg_dgram:Expected EXIT_SUCCESS (0) == WEXITSTATUS(status) (1)
-# # net_test.c:1681:sendmsg_dgram:Expected EXIT_SUCCESS (0) == WEXITSTATUS(status) (1)
-# # sendmsg_dgram: Test failed
-# #          FAIL  protocol.udp_sandbox_with_ipv6_udp2.sendmsg_dgram
-# not ok 191 protocol.udp_sandbox_with_ipv6_udp2.sendmsg_dgram
-# #  RUN           protocol.udp_sandbox_with_ipv6_udp2.sendmsg_unspec ...
-# #            OK  protocol.udp_sandbox_with_ipv6_udp2.sendmsg_unspec
-# ok 192 protocol.udp_sandbox_with_ipv6_udp2.sendmsg_unspec
-# #  RUN           protocol.udp_sandbox_with_ipv4_tcp.bind ...
-# #            OK  protocol.udp_sandbox_with_ipv4_tcp.bind
-# ok 193 protocol.udp_sandbox_with_ipv4_tcp.bind
-# #  RUN           protocol.udp_sandbox_with_ipv4_tcp.connect ...
-# #            OK  protocol.udp_sandbox_with_ipv4_tcp.connect
-# ok 194 protocol.udp_sandbox_with_ipv4_tcp.connect
-# #  RUN           protocol.udp_sandbox_with_ipv4_tcp.bind_unspec ...
-# #            OK  protocol.udp_sandbox_with_ipv4_tcp.bind_unspec
-# ok 195 protocol.udp_sandbox_with_ipv4_tcp.bind_unspec
-# #  RUN           protocol.udp_sandbox_with_ipv4_tcp.connect_unspec ...
-# #            OK  protocol.udp_sandbox_with_ipv4_tcp.connect_unspec
-# ok 196 protocol.udp_sandbox_with_ipv4_tcp.connect_unspec
-# #  RUN           protocol.udp_sandbox_with_ipv4_tcp.tcp_fastopen ...
-# #            OK  protocol.udp_sandbox_with_ipv4_tcp.tcp_fastopen
-# ok 197 protocol.udp_sandbox_with_ipv4_tcp.tcp_fastopen
-# #  RUN           protocol.udp_sandbox_with_ipv4_tcp.sendmsg_stream ...
-# #            OK  protocol.udp_sandbox_with_ipv4_tcp.sendmsg_stream
-# ok 198 protocol.udp_sandbox_with_ipv4_tcp.sendmsg_stream
-# #  RUN           protocol.udp_sandbox_with_ipv4_tcp.sendmsg_dgram ...
-# #            OK  protocol.udp_sandbox_with_ipv4_tcp.sendmsg_dgram
-# ok 199 protocol.udp_sandbox_with_ipv4_tcp.sendmsg_dgram
-# #  RUN           protocol.udp_sandbox_with_ipv4_tcp.sendmsg_unspec ...
-# #            OK  protocol.udp_sandbox_with_ipv4_tcp.sendmsg_unspec
-# ok 200 protocol.udp_sandbox_with_ipv4_tcp.sendmsg_unspec
-# #  RUN           protocol.udp_sandbox_with_ipv6_tcp.bind ...
-# #            OK  protocol.udp_sandbox_with_ipv6_tcp.bind
-# ok 201 protocol.udp_sandbox_with_ipv6_tcp.bind
-# #  RUN           protocol.udp_sandbox_with_ipv6_tcp.connect ...
-# #            OK  protocol.udp_sandbox_with_ipv6_tcp.connect
-# ok 202 protocol.udp_sandbox_with_ipv6_tcp.connect
-# #  RUN           protocol.udp_sandbox_with_ipv6_tcp.bind_unspec ...
-# #            OK  protocol.udp_sandbox_with_ipv6_tcp.bind_unspec
-# ok 203 protocol.udp_sandbox_with_ipv6_tcp.bind_unspec
-# #  RUN           protocol.udp_sandbox_with_ipv6_tcp.connect_unspec ...
-# #            OK  protocol.udp_sandbox_with_ipv6_tcp.connect_unspec
-# ok 204 protocol.udp_sandbox_with_ipv6_tcp.connect_unspec
-# #  RUN           protocol.udp_sandbox_with_ipv6_tcp.tcp_fastopen ...
-# #            OK  protocol.udp_sandbox_with_ipv6_tcp.tcp_fastopen
-# ok 205 protocol.udp_sandbox_with_ipv6_tcp.tcp_fastopen
-# #  RUN           protocol.udp_sandbox_with_ipv6_tcp.sendmsg_stream ...
-# #            OK  protocol.udp_sandbox_with_ipv6_tcp.sendmsg_stream
-# ok 206 protocol.udp_sandbox_with_ipv6_tcp.sendmsg_stream
-# #  RUN           protocol.udp_sandbox_with_ipv6_tcp.sendmsg_dgram ...
-# #            OK  protocol.udp_sandbox_with_ipv6_tcp.sendmsg_dgram
-# ok 207 protocol.udp_sandbox_with_ipv6_tcp.sendmsg_dgram
-# #  RUN           protocol.udp_sandbox_with_ipv6_tcp.sendmsg_unspec ...
-# #            OK  protocol.udp_sandbox_with_ipv6_tcp.sendmsg_unspec
-# ok 208 protocol.udp_sandbox_with_ipv6_tcp.sendmsg_unspec
-# #  RUN           protocol.udp_sandbox_with_unix_stream.bind ...
-# #            OK  protocol.udp_sandbox_with_unix_stream.bind
-# ok 209 protocol.udp_sandbox_with_unix_stream.bind
-# #  RUN           protocol.udp_sandbox_with_unix_stream.connect ...
-# #            OK  protocol.udp_sandbox_with_unix_stream.connect
-# ok 210 protocol.udp_sandbox_with_unix_stream.connect
-# #  RUN           protocol.udp_sandbox_with_unix_stream.bind_unspec ...
-# #            OK  protocol.udp_sandbox_with_unix_stream.bind_unspec
-# ok 211 protocol.udp_sandbox_with_unix_stream.bind_unspec
-# #  RUN           protocol.udp_sandbox_with_unix_stream.connect_unspec ...
-# #            OK  protocol.udp_sandbox_with_unix_stream.connect_unspec
-# ok 212 protocol.udp_sandbox_with_unix_stream.connect_unspec
-# #  RUN           protocol.udp_sandbox_with_unix_stream.tcp_fastopen ...
-# #            OK  protocol.udp_sandbox_with_unix_stream.tcp_fastopen
-# ok 213 protocol.udp_sandbox_with_unix_stream.tcp_fastopen
-# #  RUN           protocol.udp_sandbox_with_unix_stream.sendmsg_stream ...
-# #            OK  protocol.udp_sandbox_with_unix_stream.sendmsg_stream
-# ok 214 protocol.udp_sandbox_with_unix_stream.sendmsg_stream
-# #  RUN           protocol.udp_sandbox_with_unix_stream.sendmsg_dgram ...
-# #            OK  protocol.udp_sandbox_with_unix_stream.sendmsg_dgram
-# ok 215 protocol.udp_sandbox_with_unix_stream.sendmsg_dgram
-# #  RUN           protocol.udp_sandbox_with_unix_stream.sendmsg_unspec ...
-# #            OK  protocol.udp_sandbox_with_unix_stream.sendmsg_unspec
-# ok 216 protocol.udp_sandbox_with_unix_stream.sendmsg_unspec
-# #  RUN           protocol.udp_sandbox_with_unix_datagram.bind ...
-# #            OK  protocol.udp_sandbox_with_unix_datagram.bind
-# ok 217 protocol.udp_sandbox_with_unix_datagram.bind
-# #  RUN           protocol.udp_sandbox_with_unix_datagram.connect ...
-# #            OK  protocol.udp_sandbox_with_unix_datagram.connect
-# ok 218 protocol.udp_sandbox_with_unix_datagram.connect
-# #  RUN           protocol.udp_sandbox_with_unix_datagram.bind_unspec ...
-# #            OK  protocol.udp_sandbox_with_unix_datagram.bind_unspec
-# ok 219 protocol.udp_sandbox_with_unix_datagram.bind_unspec
-# #  RUN           protocol.udp_sandbox_with_unix_datagram.connect_unspec ...
-# #            OK  protocol.udp_sandbox_with_unix_datagram.connect_unspec
-# ok 220 protocol.udp_sandbox_with_unix_datagram.connect_unspec
-# #  RUN           protocol.udp_sandbox_with_unix_datagram.tcp_fastopen ...
-# #            OK  protocol.udp_sandbox_with_unix_datagram.tcp_fastopen
-# ok 221 protocol.udp_sandbox_with_unix_datagram.tcp_fastopen
-# #  RUN           protocol.udp_sandbox_with_unix_datagram.sendmsg_stream ...
-# #            OK  protocol.udp_sandbox_with_unix_datagram.sendmsg_stream
-# ok 222 protocol.udp_sandbox_with_unix_datagram.sendmsg_stream
-# #  RUN           protocol.udp_sandbox_with_unix_datagram.sendmsg_dgram ...
-# #            OK  protocol.udp_sandbox_with_unix_datagram.sendmsg_dgram
-# ok 223 protocol.udp_sandbox_with_unix_datagram.sendmsg_dgram
-# #  RUN           protocol.udp_sandbox_with_unix_datagram.sendmsg_unspec ...
-# #            OK  protocol.udp_sandbox_with_unix_datagram.sendmsg_unspec
-# ok 224 protocol.udp_sandbox_with_unix_datagram.sendmsg_unspec
-# #  RUN           ipv4.no_sandbox_with_tcp.from_unix_to_inet ...
-# #            OK  ipv4.no_sandbox_with_tcp.from_unix_to_inet
-# ok 225 ipv4.no_sandbox_with_tcp.from_unix_to_inet
-# #  RUN           ipv4.tcp_sandbox_with_tcp.from_unix_to_inet ...
-# #            OK  ipv4.tcp_sandbox_with_tcp.from_unix_to_inet
-# ok 226 ipv4.tcp_sandbox_with_tcp.from_unix_to_inet
-# #  RUN           ipv4.udp_sandbox_with_tcp.from_unix_to_inet ...
-# #            OK  ipv4.udp_sandbox_with_tcp.from_unix_to_inet
-# ok 227 ipv4.udp_sandbox_with_tcp.from_unix_to_inet
-# #  RUN           ipv4.no_sandbox_with_udp.from_unix_to_inet ...
-# #            OK  ipv4.no_sandbox_with_udp.from_unix_to_inet
-# ok 228 ipv4.no_sandbox_with_udp.from_unix_to_inet
-# #  RUN           ipv4.tcp_sandbox_with_udp.from_unix_to_inet ...
-# #            OK  ipv4.tcp_sandbox_with_udp.from_unix_to_inet
-# ok 229 ipv4.tcp_sandbox_with_udp.from_unix_to_inet
-# #  RUN           ipv4.udp_sandbox_with_udp.from_unix_to_inet ...
-# #            OK  ipv4.udp_sandbox_with_udp.from_unix_to_inet
-# ok 230 ipv4.udp_sandbox_with_udp.from_unix_to_inet
-# #  RUN           tcp_layers.no_sandbox_with_ipv4.ruleset_overlap ...
-# #            OK  tcp_layers.no_sandbox_with_ipv4.ruleset_overlap
-# ok 231 tcp_layers.no_sandbox_with_ipv4.ruleset_overlap
-# #  RUN           tcp_layers.no_sandbox_with_ipv4.ruleset_expand ...
-# #            OK  tcp_layers.no_sandbox_with_ipv4.ruleset_expand
-# ok 232 tcp_layers.no_sandbox_with_ipv4.ruleset_expand
-# #  RUN           tcp_layers.one_sandbox_with_ipv4.ruleset_overlap ...
-# #            OK  tcp_layers.one_sandbox_with_ipv4.ruleset_overlap
-# ok 233 tcp_layers.one_sandbox_with_ipv4.ruleset_overlap
-# #  RUN           tcp_layers.one_sandbox_with_ipv4.ruleset_expand ...
-# #            OK  tcp_layers.one_sandbox_with_ipv4.ruleset_expand
-# ok 234 tcp_layers.one_sandbox_with_ipv4.ruleset_expand
-# #  RUN           tcp_layers.two_sandboxes_with_ipv4.ruleset_overlap ...
-# #            OK  tcp_layers.two_sandboxes_with_ipv4.ruleset_overlap
-# ok 235 tcp_layers.two_sandboxes_with_ipv4.ruleset_overlap
-# #  RUN           tcp_layers.two_sandboxes_with_ipv4.ruleset_expand ...
-# #            OK  tcp_layers.two_sandboxes_with_ipv4.ruleset_expand
-# ok 236 tcp_layers.two_sandboxes_with_ipv4.ruleset_expand
-# #  RUN           tcp_layers.three_sandboxes_with_ipv4.ruleset_overlap ...
-# #            OK  tcp_layers.three_sandboxes_with_ipv4.ruleset_overlap
-# ok 237 tcp_layers.three_sandboxes_with_ipv4.ruleset_overlap
-# #  RUN           tcp_layers.three_sandboxes_with_ipv4.ruleset_expand ...
-# #            OK  tcp_layers.three_sandboxes_with_ipv4.ruleset_expand
-# ok 238 tcp_layers.three_sandboxes_with_ipv4.ruleset_expand
-# #  RUN           tcp_layers.no_sandbox_with_ipv6.ruleset_overlap ...
-# #            OK  tcp_layers.no_sandbox_with_ipv6.ruleset_overlap
-# ok 239 tcp_layers.no_sandbox_with_ipv6.ruleset_overlap
-# #  RUN           tcp_layers.no_sandbox_with_ipv6.ruleset_expand ...
-# #            OK  tcp_layers.no_sandbox_with_ipv6.ruleset_expand
-# ok 240 tcp_layers.no_sandbox_with_ipv6.ruleset_expand
-# #  RUN           tcp_layers.one_sandbox_with_ipv6.ruleset_overlap ...
-# #            OK  tcp_layers.one_sandbox_with_ipv6.ruleset_overlap
-# ok 241 tcp_layers.one_sandbox_with_ipv6.ruleset_overlap
-# #  RUN           tcp_layers.one_sandbox_with_ipv6.ruleset_expand ...
-# #            OK  tcp_layers.one_sandbox_with_ipv6.ruleset_expand
-# ok 242 tcp_layers.one_sandbox_with_ipv6.ruleset_expand
-# #  RUN           tcp_layers.two_sandboxes_with_ipv6.ruleset_overlap ...
-# #            OK  tcp_layers.two_sandboxes_with_ipv6.ruleset_overlap
-# ok 243 tcp_layers.two_sandboxes_with_ipv6.ruleset_overlap
-# #  RUN           tcp_layers.two_sandboxes_with_ipv6.ruleset_expand ...
-# #            OK  tcp_layers.two_sandboxes_with_ipv6.ruleset_expand
-# ok 244 tcp_layers.two_sandboxes_with_ipv6.ruleset_expand
-# #  RUN           tcp_layers.three_sandboxes_with_ipv6.ruleset_overlap ...
-# #            OK  tcp_layers.three_sandboxes_with_ipv6.ruleset_overlap
-# ok 245 tcp_layers.three_sandboxes_with_ipv6.ruleset_overlap
-# #  RUN           tcp_layers.three_sandboxes_with_ipv6.ruleset_expand ...
-# #            OK  tcp_layers.three_sandboxes_with_ipv6.ruleset_expand
-# ok 246 tcp_layers.three_sandboxes_with_ipv6.ruleset_expand
-# #  RUN           mini.network_access_rights ...
-# #            OK  mini.network_access_rights
-# ok 247 mini.network_access_rights
-# #  RUN           mini.ruleset_with_unknown_access ...
-# #            OK  mini.ruleset_with_unknown_access
-# ok 248 mini.ruleset_with_unknown_access
-# #  RUN           mini.rule_with_unknown_access ...
-# #            OK  mini.rule_with_unknown_access
-# ok 249 mini.rule_with_unknown_access
-# #  RUN           mini.rule_with_unhandled_access ...
-# #            OK  mini.rule_with_unhandled_access
-# ok 250 mini.rule_with_unhandled_access
-# #  RUN           mini.inval ...
-# #            OK  mini.inval
-# ok 251 mini.inval
-# #  RUN           mini.tcp_port_overflow ...
-# #            OK  mini.tcp_port_overflow
-# ok 252 mini.tcp_port_overflow
-# #  RUN           ipv4_tcp.port_endianness ...
-# #            OK  ipv4_tcp.port_endianness
-# ok 253 ipv4_tcp.port_endianness
-# #  RUN           ipv4_tcp.with_fs ...
-# #            OK  ipv4_tcp.with_fs
-# ok 254 ipv4_tcp.with_fs
-# #  RUN           port_specific.no_sandbox_with_ipv4.bind_connect_zero ...
-# #            OK  port_specific.no_sandbox_with_ipv4.bind_connect_zero
-# ok 255 port_specific.no_sandbox_with_ipv4.bind_connect_zero
-# #  RUN           port_specific.no_sandbox_with_ipv4.bind_connect_1023 ...
-# #            OK  port_specific.no_sandbox_with_ipv4.bind_connect_1023
-# ok 256 port_specific.no_sandbox_with_ipv4.bind_connect_1023
-# #  RUN           port_specific.tcp_sandbox_with_ipv4.bind_connect_zero ...
-# #            OK  port_specific.tcp_sandbox_with_ipv4.bind_connect_zero
-# ok 257 port_specific.tcp_sandbox_with_ipv4.bind_connect_zero
-# #  RUN           port_specific.tcp_sandbox_with_ipv4.bind_connect_1023 ...
-# #            OK  port_specific.tcp_sandbox_with_ipv4.bind_connect_1023
-# ok 258 port_specific.tcp_sandbox_with_ipv4.bind_connect_1023
-# #  RUN           port_specific.udp_sandbox_with_ipv4.bind_connect_zero ...
-# #            OK  port_specific.udp_sandbox_with_ipv4.bind_connect_zero
-# ok 259 port_specific.udp_sandbox_with_ipv4.bind_connect_zero
-# #  RUN           port_specific.udp_sandbox_with_ipv4.bind_connect_1023 ...
-# #            OK  port_specific.udp_sandbox_with_ipv4.bind_connect_1023
-# ok 260 port_specific.udp_sandbox_with_ipv4.bind_connect_1023
-# #  RUN           port_specific.no_sandbox_with_ipv6.bind_connect_zero ...
-# #            OK  port_specific.no_sandbox_with_ipv6.bind_connect_zero
-# ok 261 port_specific.no_sandbox_with_ipv6.bind_connect_zero
-# #  RUN           port_specific.no_sandbox_with_ipv6.bind_connect_1023 ...
-# #            OK  port_specific.no_sandbox_with_ipv6.bind_connect_1023
-# ok 262 port_specific.no_sandbox_with_ipv6.bind_connect_1023
-# #  RUN           port_specific.tcp_sandbox_with_ipv6.bind_connect_zero ...
-# #            OK  port_specific.tcp_sandbox_with_ipv6.bind_connect_zero
-# ok 263 port_specific.tcp_sandbox_with_ipv6.bind_connect_zero
-# #  RUN           port_specific.tcp_sandbox_with_ipv6.bind_connect_1023 ...
-# #            OK  port_specific.tcp_sandbox_with_ipv6.bind_connect_1023
-# ok 264 port_specific.tcp_sandbox_with_ipv6.bind_connect_1023
-# #  RUN           port_specific.udp_sandbox_with_ipv6.bind_connect_zero ...
-# #            OK  port_specific.udp_sandbox_with_ipv6.bind_connect_zero
-# ok 265 port_specific.udp_sandbox_with_ipv6.bind_connect_zero
-# #  RUN           port_specific.udp_sandbox_with_ipv6.bind_connect_1023 ...
-# #            OK  port_specific.udp_sandbox_with_ipv6.bind_connect_1023
-# ok 266 port_specific.udp_sandbox_with_ipv6.bind_connect_1023
-# #  RUN           audit.ipv4_tcp.bind ...
-# #            OK  audit.ipv4_tcp.bind
-# ok 267 audit.ipv4_tcp.bind
-# #  RUN           audit.ipv4_tcp.connect ...
-# #            OK  audit.ipv4_tcp.connect
-# ok 268 audit.ipv4_tcp.connect
-# #  RUN           audit.ipv4_tcp.connect_quiet_bind ...
-# #            OK  audit.ipv4_tcp.connect_quiet_bind
-# ok 269 audit.ipv4_tcp.connect_quiet_bind
-# #  RUN           audit.ipv4_tcp.connect_bound ...
-# #            OK  audit.ipv4_tcp.connect_bound
-# ok 270 audit.ipv4_tcp.connect_bound
-# #  RUN           audit.ipv4_tcp.sendmsg ...
-# #            OK  audit.ipv4_tcp.sendmsg
-# ok 271 audit.ipv4_tcp.sendmsg
-# #  RUN           audit.ipv4_udp.bind ...
-# #            OK  audit.ipv4_udp.bind
-# ok 272 audit.ipv4_udp.bind
-# #  RUN           audit.ipv4_udp.connect ...
-# #            OK  audit.ipv4_udp.connect
-# ok 273 audit.ipv4_udp.connect
-# #  RUN           audit.ipv4_udp.connect_quiet_bind ...
-# #            OK  audit.ipv4_udp.connect_quiet_bind
-# ok 274 audit.ipv4_udp.connect_quiet_bind
-# #  RUN           audit.ipv4_udp.connect_bound ...
-# #            OK  audit.ipv4_udp.connect_bound
-# ok 275 audit.ipv4_udp.connect_bound
-# #  RUN           audit.ipv4_udp.sendmsg ...
-# #            OK  audit.ipv4_udp.sendmsg
-# ok 276 audit.ipv4_udp.sendmsg
-# #  RUN           audit.ipv6_tcp.bind ...
-# #            OK  audit.ipv6_tcp.bind
-# ok 277 audit.ipv6_tcp.bind
-# #  RUN           audit.ipv6_tcp.connect ...
-# #            OK  audit.ipv6_tcp.connect
-# ok 278 audit.ipv6_tcp.connect
-# #  RUN           audit.ipv6_tcp.connect_quiet_bind ...
-# #            OK  audit.ipv6_tcp.connect_quiet_bind
-# ok 279 audit.ipv6_tcp.connect_quiet_bind
-# #  RUN           audit.ipv6_tcp.connect_bound ...
-# #            OK  audit.ipv6_tcp.connect_bound
-# ok 280 audit.ipv6_tcp.connect_bound
-# #  RUN           audit.ipv6_tcp.sendmsg ...
-# #            OK  audit.ipv6_tcp.sendmsg
-# ok 281 audit.ipv6_tcp.sendmsg
-# #  RUN           audit.ipv6_udp.bind ...
-# #            OK  audit.ipv6_udp.bind
-# ok 282 audit.ipv6_udp.bind
-# #  RUN           audit.ipv6_udp.connect ...
-# #            OK  audit.ipv6_udp.connect
-# ok 283 audit.ipv6_udp.connect
-# #  RUN           audit.ipv6_udp.connect_quiet_bind ...
-# #            OK  audit.ipv6_udp.connect_quiet_bind
-# ok 284 audit.ipv6_udp.connect_quiet_bind
-# #  RUN           audit.ipv6_udp.connect_bound ...
-# #            OK  audit.ipv6_udp.connect_bound
-# ok 285 audit.ipv6_udp.connect_bound
-# #  RUN           audit.ipv6_udp.sendmsg ...
-# # net_test.c:3274:sendmsg:Expected -EACCES (-13) == sendto_variant(sock_fd, &self->srv1, "A", 1, 0) (-11)
-# # sendmsg: Test failed
-# #          FAIL  audit.ipv6_udp.sendmsg
-# not ok 286 audit.ipv6_udp.sendmsg
-# #  RUN           trace_net.unsandboxed.deny_access_net_bind ...
-# #            OK  trace_net.unsandboxed.deny_access_net_bind
-# ok 287 trace_net.unsandboxed.deny_access_net_bind
-# #  RUN           trace_net.bind_denied.deny_access_net_bind ...
-# #            OK  trace_net.bind_denied.deny_access_net_bind
-# ok 288 trace_net.bind_denied.deny_access_net_bind
-# #  RUN           trace_net.bind_allowed.deny_access_net_bind ...
-# #            OK  trace_net.bind_allowed.deny_access_net_bind
-# ok 289 trace_net.bind_allowed.deny_access_net_bind
-# #  RUN           trace_net_address.ipv4_tcp_bind.deny_access_net ...
-# #            OK  trace_net_address.ipv4_tcp_bind.deny_access_net
-# ok 290 trace_net_address.ipv4_tcp_bind.deny_access_net
-# #  RUN           trace_net_address.ipv4_udp_bind_zero.deny_access_net ...
-# #            OK  trace_net_address.ipv4_udp_bind_zero.deny_access_net
-# ok 291 trace_net_address.ipv4_udp_bind_zero.deny_access_net
-# #  RUN           trace_net_address.ipv6_udp_autobind.deny_access_net ...
-# # net_test.c:3723:deny_access_net:Expected 0 (0) == WEXITSTATUS(status) (4)
-# # deny_access_net: Test terminated by assertion
-# #          FAIL  trace_net_address.ipv6_udp_autobind.deny_access_net
-# not ok 292 trace_net_address.ipv6_udp_autobind.deny_access_net
-# #  RUN           trace_net_address.ipv6_unspec_udp_send_min.deny_access_net ...
-# #            OK  trace_net_address.ipv6_unspec_udp_send_min.deny_access_net
-# ok 293 trace_net_address.ipv6_unspec_udp_send_min.deny_access_net
-# #  RUN           trace_net_check_rule.check_rule_net_fields ...
-# #            OK  trace_net_check_rule.check_rule_net_fields
-# ok 294 trace_net_check_rule.check_rule_net_fields
-# # FAILED: 290 / 294 tests passed.
-# # Totals: pass:290 fail:4 xfail:0 xpass:0 skip:0 error:0
-not ok 5 selftests: landlock: net_test # exit=1
+[   14.282180][    T1] BUG: kernel NULL pointer dereference, address: 00000000
+[   14.285977][    T1] #PF: supervisor read access in kernel mode
+[   14.289837][    T1] #PF: error_code(0x0000) - not-present page
+[   14.294144][    T1] *pde = 00000000 
+[   14.296831][    T1] Oops: Oops: 0000 [#1] SMP
+[   14.300050][    T1] CPU: 3 UID: 0 PID: 1 Comm: systemd Tainted: G                T   7.4.0-rc1+ #1 PREEMPT  f16e24706a6b32fb0b722f5503e58e418a451ad5
+[   14.314196][    T1] Tainted: [T]=RANDSTRUCT
+[   14.322071][    T1] EIP: do_settimeofday64_tz (time/timekeeping.c:1725)
+[   14.326176][    T1] Code: ff ff 8d b6 00 00 00 00 e8 0b 2a b8 01 eb d1 2e 8d b4 26 00 00 00 00 90 55 89 e5 57 bf ea ff ff ff 56 89 d6 53 89 c3 83 ec 38 <8b> 10 8b 40 04 85 c0 0f 88 41 01 00 00 81 7b 08 ff c9 9a 3b 0f 87
+All code
+========
+   0:	ff                   	(bad)
+   1:	ff 8d b6 00 00 00    	decl   0xb6(%rbp)
+   7:	00 e8                	add    %ch,%al
+   9:	0b 2a                	or     (%rdx),%ebp
+   b:	b8 01 eb d1 2e       	mov    $0x2ed1eb01,%eax
+  10:	8d b4 26 00 00 00 00 	lea    0x0(%rsi,%riz,1),%esi
+  17:	90                   	nop
+  18:	55                   	push   %rbp
+  19:	89 e5                	mov    %esp,%ebp
+  1b:	57                   	push   %rdi
+  1c:	bf ea ff ff ff       	mov    $0xffffffea,%edi
+  21:	56                   	push   %rsi
+  22:	89 d6                	mov    %edx,%esi
+  24:	53                   	push   %rbx
+  25:	89 c3                	mov    %eax,%ebx
+  27:	83 ec 38             	sub    $0x38,%esp
+  2a:*	8b 10                	mov    (%rax),%edx		<-- trapping instruction
+  2c:	8b 40 04             	mov    0x4(%rax),%eax
+  2f:	85 c0                	test   %eax,%eax
+  31:	0f 88 41 01 00 00    	js     0x178
+  37:	81 7b 08 ff c9 9a 3b 	cmpl   $0x3b9ac9ff,0x8(%rbx)
+  3e:	0f                   	.byte 0xf
+  3f:	87                   	.byte 0x87
+
+Code starting with the faulting instruction ===========================================
+   0:	8b 10                	mov    (%rax),%edx
+   2:	8b 40 04             	mov    0x4(%rax),%eax
+   5:	85 c0                	test   %eax,%eax
+   7:	0f 88 41 01 00 00    	js     0x14e
+   d:	81 7b 08 ff c9 9a 3b 	cmpl   $0x3b9ac9ff,0x8(%rbx)
+  14:	0f                   	.byte 0xf
+  15:	87                   	.byte 0x87
+[   14.348245][    T1] EAX: 00000000 EBX: 00000000 ECX: 00000019 EDX: 40655f70
+[   14.353703][    T1] ESI: 40655f70 EDI: ffffffea EBP: 40655f54 ESP: 40655f10
+[   14.359126][    T1] DS: 007b ES: 007b FS: 00d8 GS: 0033 SS: 0068 EFLAGS: 00210202
+[   14.366043][    T1] CR0: 80050033 CR2: 00000000 CR3: 187ee000 CR4: 00040690
+[   14.370118][    T1] Call Trace:
+[   14.371987][    T1]  ? security_capable (security.c:674 (discriminator 8))
+[   14.374743][    T1]  ? capable (capability.c:341 (discriminator 1) capability.c:362 (discriminator 1) capability.c:415 (discriminator 1))
+[   14.376984][    T1]  ? do_sys_settimeofday64 (time/time.c:189)
+[   14.379961][    T1]  ? __ia32_sys_settimeofday (time/time.c:216 (discriminator 8) time/time.c:192 (discriminator 8) time/time.c:192 (discriminator 8))
+[   14.383035][    T1]  ? do_int80_syscall_32 (x86/entry/syscall_32.c:247 (discriminator 65))
+[   14.385929][    T1]  ? entry_INT80_32 (x86/entry/entry_32.S:940)
+[   14.389235][    T1]  ? ia32_sys_call (kbuild/obj/consumer/i386-randconfig-013-20260625/./arch/x86/include/generated/asm/syscalls_32.h:80)
+[   14.394429][    T1]  ? do_int80_syscall_32 (x86/entry/syscall_32.c:79 x86/entry/syscall_32.c:250)
+[   14.399084][    T1]  ? entry_INT80_32 (x86/entry/entry_32.S:940)
+[   14.403992][    T1] Modules linked in:
+[   14.407303][    T1] CR2: 0000000000000000
+[   14.411749][    T1] ---[ end trace 0000000000000000 ]---
+[   14.416378][    T1] EIP: do_settimeofday64_tz (time/timekeeping.c:1725)
+[   14.439903][    T1] Code: ff ff 8d b6 00 00 00 00 e8 0b 2a b8 01 eb d1 2e 8d b4 26 00 00 00 00 90 55 89 e5 57 bf ea ff ff ff 56 89 d6 53 89 c3 83 ec 38 <8b> 10 8b 40 04 85 c0 0f 88 41 01 00 00 81 7b 08 ff c9 9a 3b 0f 87
+All code
+========
+   0:	ff                   	(bad)
+   1:	ff 8d b6 00 00 00    	decl   0xb6(%rbp)
+   7:	00 e8                	add    %ch,%al
+   9:	0b 2a                	or     (%rdx),%ebp
+   b:	b8 01 eb d1 2e       	mov    $0x2ed1eb01,%eax
+  10:	8d b4 26 00 00 00 00 	lea    0x0(%rsi,%riz,1),%esi
+  17:	90                   	nop
+  18:	55                   	push   %rbp
+  19:	89 e5                	mov    %esp,%ebp
+  1b:	57                   	push   %rdi
+  1c:	bf ea ff ff ff       	mov    $0xffffffea,%edi
+  21:	56                   	push   %rsi
+  22:	89 d6                	mov    %edx,%esi
+  24:	53                   	push   %rbx
+  25:	89 c3                	mov    %eax,%ebx
+  27:	83 ec 38             	sub    $0x38,%esp
+  2a:*	8b 10                	mov    (%rax),%edx		<-- trapping instruction
+  2c:	8b 40 04             	mov    0x4(%rax),%eax
+  2f:	85 c0                	test   %eax,%eax
+  31:	0f 88 41 01 00 00    	js     0x178
+  37:	81 7b 08 ff c9 9a 3b 	cmpl   $0x3b9ac9ff,0x8(%rbx)
+  3e:	0f                   	.byte 0xf
+  3f:	87                   	.byte 0x87
+
+Code starting with the faulting instruction ===========================================
+   0:	8b 10                	mov    (%rax),%edx
+   2:	8b 40 04             	mov    0x4(%rax),%eax
+   5:	85 c0                	test   %eax,%eax
+   7:	0f 88 41 01 00 00    	js     0x14e
+   d:	81 7b 08 ff c9 9a 3b 	cmpl   $0x3b9ac9ff,0x8(%rbx)
+  14:	0f                   	.byte 0xf
+  15:	87                   	.byte 0x87
 
 
 The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261224/20261224091950.ba2f46a4-lkp@intel.com
+https://download.01.org/0day-ci/archive/20261224/20261224172812.6d59719a-lkp@intel.com
 
 
--- 
+--
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
 
