@@ -1,73 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798429134;
-	b=vAJ4qrqBk7IovFWV0atbNBlcYndjAkWnDy+Kh3cF1eIiVrrwjNSpCm3ngjvOuw64vT5M
-	 onX2q99rqi88i7ISAY5qFY1PyRCMn9AyjWrz5sjxtiqGSHEWW3jIq1APMoQWChjbDm4Lg
-	 yj67zyStzFO6rXZ6TLai4rW4KArpGD5alWDnt9nL4QhDlX3joZJFUcVe7dNfRBv12Zb+0
-	 PPtQjJyXRLnZ9Px83ImN3C+9w+lfSHix7wA2m2TdBM0fxlUI8vTncBuUlpdg6EicxRV0K
-	 npSevLWC17XR5HZWA3XTlO+9TdE6j672wQhAAUAQqgSfezjma1u8BJ3iri/E0g3ykwA==
+	t=1798435751;
+	b=4phWq6F9NCBvdfY8EDHz8tbqkkJhYpFqQsW2o2EP7k/gHfwh6cAwDpt4CQ0gEl1I2vDA
+	 fdrUgJ9yXLoCNLS1GMjYt2wHP/NpMqLoaB4jDfqv0fazGDha2V+R7RWdvPrKN9MobvGKT
+	 mudUaaXBVJh0PQCf33T4CbhpMJCWQD/h74DtGOrSzQMqNpO7YfD6V2JJQN32ZiBS6O4XS
+	 82odQ8RrINonjMt93hBCNVJFgbh8fRM4zT25nZ/2roKQFRVs3luURcHfBgVxjeSytX0SH
+	 KuwwIeMr6ZOHAe2OcpW3yVLaaZj7QSN69xt+z2BnX7Hm2WjMG5FT87lRBaJpCShAdFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798429134;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798435751;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=y/Tda/Vrf/gWy0gMaGFKAMrCzriWyb39Ue2/9LelXMI=;
-	b=UUQEADMiUb3Sz0llnSs7W+ud4Bxgt8a047DOHkR6m0EqWMSj9gYAK0C8ZncT7BHHlsIn
-	 U6FdFxUQvrr7OR12CqLMKIWkz+DwP+LX7IkUICKKhA7Id0DTv7SyWiKbrzPuEzns1Es5m
-	 Cjiul8JZvtWTB26w9GvldpJaE1SGBLZjUtcyss3WlOHJ59Zkg6Au0EfPHyf5Ye/vCQuZs
-	 m+GX3t8hcTssTDm1AfwKkz6MfkL4VpEG4FtzNI5aHTMXdleduyfDqPIhks48nvP1Lhhas
-	 skCHjxJAgmQJdIDKDN5w4qvvgXav8hTHSU66tawdxwxd3vtRmtyW4tXeJ8BsaLetAHQ==
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=m1s1znj7pFApgve5oAXZW5fz/2L7IOVu3LY9XejhKg8=;
+	b=Ru93h/hOcMIX2SSZqwewzKsscabzFnamhc33J+jbBocecOXy178MbAc5nQoNodNMI76R
+	 TLQCaY4WA6+XssUV56ZYyqZJDw7nxNyS2nqvYwXJkiPKUD5UTe+a6vpC5JtNPmhZ5rAk6
+	 yxfMLMwxlsWQQabJ3ukWFGGokABF5fzTCSr0oivn3I16L5PPJlE0g8ScnB+rBDkSXhrZb
+	 iiLk6MTWZrwRVqaXb1kTDykjbHtKvWTDxuaV9in8FpFq5dwm9sKrYJP4zcxNMcazQ3fvD
+	 8O+2U8zuscv6/rGjsRLCW5RyrINqa3VCQBmO6ujhK+VlR4IHrQOwU3ZWP693Qrt5TGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wo+pzdeY;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iKhuw483;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5852D606A31F
-	for <oe-lkp@lists.linux.dev>; Mon, 28 Dec 2026 03:38:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5852D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3927606A31F
+	for <oe-lkp@lists.linux.dev>; Mon, 28 Dec 2026 05:29:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3927606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wo+pzdeY
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iKhuw483
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798429134; x=1829965134;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=y/Tda/Vrf/gWy0gMaGFKAMrCzriWyb39Ue2/9LelXMI=;
-  b=Wo+pzdeY4wmK/I7QMTBh1SbSHp/zupH57d4kut+yV6KuAYRgTEnhit6e
-   DSo2n6AysmdorkZz+WTJi69oGInJi0uuI7Xlyw5O8SeGmrVg183Omenxj
-   RSUKh8kHemFSlEEF11ehiBBTg6hipl7bHm3IyBalaqwxz+hlqf1cpI+TZ
-   W/wr6Lx37Eo490O1KT0gG7rknGksuNUdSkglsvFUDiTM2s3Cw9IBwnt0E
-   PeIfc9tWLJVWrx6mi5BN/A833bzs8xJbXbwV8h0Yz77R3Y6p4DSSdWO4G
-   LOPc1FS3nQnzLTILqa+6pGrkOGfbsKIRez+W3BjxibHMaICq1NOY5RrjJ
+  t=1798435750; x=1829971750;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=m1s1znj7pFApgve5oAXZW5fz/2L7IOVu3LY9XejhKg8=;
+  b=iKhuw483g4MHwrh41GNzZC3Q8DjrgbEMVK0BSHuXmGAP55iKaBEx0Xwg
+   dswChChENAIJDRk94ZmWCFs+B/7twARU2tvxFbuE041BzMkgQJSV/GSI/
+   4jcSBmj6MlMNrN8ipLxYBRPpwG8FsBWzhwHVMqtR4CzZgJHwl29JGKXcq
+   SULUHiAYr1NCipYKGb3aBtBWvgkbBiZWqs+MUbq3HQNwPop8PdTcb3L0q
+   LEtRfMFk6pSdnwEdf8wnU+SARgSOtDttWQXVWc27z+3gJKrv3L6ks4b2q
+   iA181K6acr3RPWVWEoaQ6lMmIBsa2Ic4vZ2AaF8Jgpz7a/ASLr6JeAVX8
    g==;
-X-CSE-ConnectionGUID: cxRr/BneRSGF8hAHopWcQw==
-X-CSE-MsgGUID: jJi/bBNATiGujw8ij45o6g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7282869"
+X-CSE-ConnectionGUID: Fbh5w9DCRQ2I247SRntqrQ==
+X-CSE-MsgGUID: PlCC4WQnQWCGQ/eqMf/mLA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7271947"
 X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
-   d="scan'208";a="7282869"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 19:38:53 -0800
-X-CSE-ConnectionGUID: XwWTdIRmTYGTJgVvSt81cA==
-X-CSE-MsgGUID: jjv2maw/TWyC0snpg3ErIQ==
+   d="scan'208";a="7271947"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 21:29:10 -0800
+X-CSE-ConnectionGUID: uxOlKhjYQLuJZlswlPHWAw==
+X-CSE-MsgGUID: r1+iwWUVQ8GATe3l/rObCA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
-   d="scan'208";a="19913160"
+   d="scan'208";a="20151813"
 Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 19:38:50 -0800
-Date: Mon, 28 Dec 2026 11:38:47 +0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 21:29:04 -0800
+Date: Mon, 28 Dec 2026 13:29:01 +0800
 From: kernel test robot <yi1.lai@intel.com>
-To: "Paul E. McKenney" <paulmck@kernel.org>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, Boqun Feng <boqun@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	rcu@vger.kernel.org, yi1.lai@intel.com
-Subject: [linux-next:master] [hazptrtorture]  3be80a5580:
- WARNING:at_include/linux/cpumask.h:#hazptr_torture_do_pending
-Message-ID: <20261228101755.1807d067-lkp@intel.com>
+To: Lorenzo Stoakes <ljs@kernel.org>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>,
+	linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+	yi1.lai@intel.com
+Subject: [linus:master] [mm/vma]  e59c9a971a:  vm-scalability.throughput
+ 14.2% regression
+Message-ID: <20261228114338.f135a93c-lkp@intel.com>
 X-Mailing-List: oe-lkp@lists.linux.dev
 List-Id: <oe-lkp.lists.linux.dev>
 List-Post: <mailto:oe-lkp@lists.linux.dev>
@@ -77,110 +89,70 @@ List-Unsubscribe: <mailto:oe-lkp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-lkp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+
 
 
 Hello,
 
-kernel test robot noticed "WARNING:at_include/linux/cpumask.h:#hazptr_torture_do_pending" on:
+kernel test robot noticed a 14.2% regression of vm-scalability.throughput on:
 
-commit: 3be80a558054d1abcd9e5f9aa0f731a14e75bd9e ("hazptrtorture: Add kthread to release deferred hazard pointers") https://git.kernel.org/cgit/linux/kernel/git/next/linux-next.git master
 
-[test failed on linux-next/master 742bc5bf1c12d4ca86de3d45fc3347781332dd54]
+commit: e59c9a971a9f4924b54e8abad3f5395c389f3f0f ("mm/vma: make MAP_PRIVATE-mapped /dev/zero mappings truly anonymous") https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
 
-in testcase: trinity
-version: 
-with following parameters:
+testcase: vm-scalability
+config: x86_64-rhel-9.4
+compiler: gcc-14
+test machine: 512 threads 4 sockets Intel(R) Xeon(R) 6768P  CPU @ 2.4GHz (Granite Rapids) with 128G memory
+parameters:
 
 	runtime: 300s
-	group: group-02
-	nr_groups: 5
-
-
-config: i386-randconfig-015-20260807
-compiler: gcc-14
-test machine: qemu-system-x86_64 -enable-kvm -cpu SandyBridge -smp 4 -m 16G
-
-(please refer to attached dmesg/kmsg for entire log/backtrace)
+	test: anon-r-rand-mt
+	cpufreq_governor: performance
 
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/20261228101755.1807d067-lkp@intel.com
+| Closes: https://lore.kernel.org/oe-lkp/20261228114338.f135a93c-lkp@intel.com
 
 
-[    6.140220][   T66] ------------[ cut here ]------------
-[    6.142681][   T66] cpu >= bits
-[    6.142688][   T66] WARNING: include/linux/cpumask.h:147 at hazptr_torture_do_pending+0x8c/0x130, CPU#3: hazptr_torture_/66
-[    6.146473][   T66] Modules linked in:
-[    6.147555][   T66] CPU: 3 UID: 0 PID: 66 Comm: hazptr_torture_ Not tainted 7.4.0-rc1-00010-g3be80a558054 #1 PREEMPTLAZY  ff1d19273f097df135afe8d3b1998f7e043681f1
-[    6.151378][   T66] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-[    6.154015][   T66] EIP: hazptr_torture_do_pending (linux/cpumask.h:147 (discriminator 1) linux/cpumask.h:154 (discriminator 1) linux/cpumask.h:365 (discriminator 1) rcu/hazptrtorture.c:464 (discriminator 1))
-[    6.155555][   T66] Code: bc db 89 de 83 fb 07 77 7e 8d 55 f0 89 d8 e8 2b ff ff ff 8d 4b 01 83 fb 07 75 c6 eb d7 83 fe ff 74 1d 8d 5e 01 83 fe 07 76 09 <0f> 0b b8 08 00 00 00 eb 2c b8 08 00 00 00 83 fb 08 75 04 eb 20 31
-All code
-========
-   0:	bc db 89 de 83       	mov    $0x83de89db,%esp
-   5:	fb                   	sti
-   6:	07                   	(bad)
-   7:	77 7e                	ja     0x87
-   9:	8d 55 f0             	lea    -0x10(%rbp),%edx
-   c:	89 d8                	mov    %ebx,%eax
-   e:	e8 2b ff ff ff       	call   0xffffffffffffff3e
-  13:	8d 4b 01             	lea    0x1(%rbx),%ecx
-  16:	83 fb 07             	cmp    $0x7,%ebx
-  19:	75 c6                	jne    0xffffffffffffffe1
-  1b:	eb d7                	jmp    0xfffffffffffffff4
-  1d:	83 fe ff             	cmp    $0xffffffff,%esi
-  20:	74 1d                	je     0x3f
-  22:	8d 5e 01             	lea    0x1(%rsi),%ebx
-  25:	83 fe 07             	cmp    $0x7,%esi
-  28:	76 09                	jbe    0x33
-  2a:*	0f 0b                	ud2		<-- trapping instruction
-  2c:	b8 08 00 00 00       	mov    $0x8,%eax
-  31:	eb 2c                	jmp    0x5f
-  33:	b8 08 00 00 00       	mov    $0x8,%eax
-  38:	83 fb 08             	cmp    $0x8,%ebx
-  3b:	75 04                	jne    0x41
-  3d:	eb 20                	jmp    0x5f
-  3f:	31                   	.byte 0x31
-
-Code starting with the faulting instruction ===========================================
-   0:	0f 0b                	ud2
-   2:	b8 08 00 00 00       	mov    $0x8,%eax
-   7:	eb 2c                	jmp    0x35
-   9:	b8 08 00 00 00       	mov    $0x8,%eax
-   e:	83 fb 08             	cmp    $0x8,%ebx
-  11:	75 04                	jne    0x17
-  13:	eb 20                	jmp    0x35
-  15:	31                   	.byte 0x31
-[    6.160478][   T66] EAX: 6443eb00 EBX: 00000009 ECX: 00000000 EDX: 00000000
-[    6.162268][   T66] ESI: 00000008 EDI: b3569e50 EBP: b47d7f68 ESP: b47d7f58
-[    6.164083][   T66] DS: 007b ES: 007b FS: 00d8 GS: 0000 SS: 0068 EFLAGS: 00010202
-[    6.166050][   T66] CR0: 80050033 CR2: 00000000 CR3: 02c0b000 CR4: 00040690
-[    6.167863][   T66] Call Trace:
-[    6.168721][   T66]  kthread (kthread.c:436)
-[    6.169778][   T66]  ? hazptr_torture_do_one_pending (rcu/hazptrtorture.c:448)
-[    6.171317][   T66]  ? kthread_affine_node (kthread.c:378)
-[    6.172621][   T66]  ret_from_fork (x86/kernel/process.c:158)
-[    6.173784][   T66]  ? kthread_affine_node (kthread.c:378)
-[    6.175112][   T66]  ret_from_fork_asm (x86/entry/entry_32.S:736)
-[    6.176337][   T66]  entry_INT80_32 (x86/entry/entry_32.S:940)
-[    6.177560][   T66] irq event stamp: 22055049
-[    6.178727][   T66] hardirqs last  enabled at (22055065): __up_console_sem (printk/printk.c:347 (discriminator 1))
-[    6.181038][   T66] hardirqs last disabled at (22055104): __up_console_sem (printk/printk.c:345 (discriminator 1))
-[    6.183398][   T66] softirqs last  enabled at (22055094): __do_softirq (softirq.c:703)
-[    6.185570][   T66] softirqs last disabled at (22055073): __do_softirq (softirq.c:703)
-[    6.187769][   T66] ---[ end trace 0000000000000000 ]---
-[    8.087550][   T46] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+Details are as below:
+-------------------------------------------------------------------------------------------------->
 
 
 The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261228/20261228101755.1807d067-lkp@intel.com
+https://download.01.org/0day-ci/archive/20261228/20261228114338.f135a93c-lkp@intel.com
+
+=========================================================================================
+compiler/cpufreq_governor/kconfig/rootfs/runtime/tbox_group/test/testcase:
+  gcc-14/performance/x86_64-rhel-9.4/debian-13-x86_64-20250902.cgz/300s/lkp-gnr-4sp2/anon-r-rand-mt/vm-scalability
+
+commit: 
+  fe73aa910e ("mm/vma: only permit MAP_PRIVATE /dev/zero to be mapped anonymous")
+  e59c9a971a ("mm/vma: make MAP_PRIVATE-mapped /dev/zero mappings truly anonymous")
+
+fe73aa910ea53ed5 e59c9a971a9f4924b54e8abad3f
+---------------- --------------------------- 
+         %stddev     %change         %stddev
+             \          |                \  
+    593545           -14.6%     506905        vm-scalability.median
+ 3.038e+08           -14.2%  2.608e+08        vm-scalability.throughput
+     42639 ±  2%     +28.7%      54882 ±  8%  vm-scalability.time.involuntary_context_switches
+     40776            +2.9%      41943        vm-scalability.time.percent_of_cpu_this_job_got
+     56.87 ± 13%   +1906.2%       1140 ±  5%  vm-scalability.time.system_time
+      7744            +3.2%       7989        vm-scalability.time.user_time
+      2342 ±  7%     +29.4%       3030 ±  4%  vm-scalability.time.voluntary_context_switches
 
 
---
+Disclaimer:
+Results have been estimated based on internal Intel analysis and are provided
+for informational purposes only. Any difference in system hardware or software
+design or configuration may affect actual performance.
+
+
+-- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
-
 
