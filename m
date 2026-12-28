@@ -1,85 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798435751;
-	b=4phWq6F9NCBvdfY8EDHz8tbqkkJhYpFqQsW2o2EP7k/gHfwh6cAwDpt4CQ0gEl1I2vDA
-	 fdrUgJ9yXLoCNLS1GMjYt2wHP/NpMqLoaB4jDfqv0fazGDha2V+R7RWdvPrKN9MobvGKT
-	 mudUaaXBVJh0PQCf33T4CbhpMJCWQD/h74DtGOrSzQMqNpO7YfD6V2JJQN32ZiBS6O4XS
-	 82odQ8RrINonjMt93hBCNVJFgbh8fRM4zT25nZ/2roKQFRVs3luURcHfBgVxjeSytX0SH
-	 KuwwIeMr6ZOHAe2OcpW3yVLaaZj7QSN69xt+z2BnX7Hm2WjMG5FT87lRBaJpCShAdFg==
+	t=1798446861;
+	b=fkysgS3ZjlV+o6Iz095nJKf4gd4MmBktb7zv79hyToQOIcsHqk5NB6ZoBkjBRvex/i/e
+	 y27D1GNAUz/e1O9R2Eh/JmLMRy2nb1vOpJBiODR8VdgFMbFcqIQOV1PIHLnTR29Ri8EmG
+	 LmDQWNun2HNSKorNWn/7Zu9W/7pFJD+KVecU73Jis4g+SX8wytJQ4pgYuwqRlQ+MgvFmc
+	 M+p2lRM/5QmrpGOSVs/uOkgtorIMDSD2KuSeNJ4NzD/1vjTlFp8fo09itUbM9DbIktqSG
+	 YzAUt21zPXIsrW7K4synyntgQIdIaeXV+QPJHpsYQDuHvcGc1kGj4PkLAB5/oZQpsAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798435751;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798446861;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=m1s1znj7pFApgve5oAXZW5fz/2L7IOVu3LY9XejhKg8=;
-	b=Ru93h/hOcMIX2SSZqwewzKsscabzFnamhc33J+jbBocecOXy178MbAc5nQoNodNMI76R
-	 TLQCaY4WA6+XssUV56ZYyqZJDw7nxNyS2nqvYwXJkiPKUD5UTe+a6vpC5JtNPmhZ5rAk6
-	 yxfMLMwxlsWQQabJ3ukWFGGokABF5fzTCSr0oivn3I16L5PPJlE0g8ScnB+rBDkSXhrZb
-	 iiLk6MTWZrwRVqaXb1kTDykjbHtKvWTDxuaV9in8FpFq5dwm9sKrYJP4zcxNMcazQ3fvD
-	 8O+2U8zuscv6/rGjsRLCW5RyrINqa3VCQBmO6ujhK+VlR4IHrQOwU3ZWP693Qrt5TGQ==
+	bh=Q5F9d9w93KGe+EL4LCTGbyn03JUz96I6TsmEU9be6ts=;
+	b=Op7wHoqO2VtJ5QipzgGNMxl8cFIv3jH1eB42YGSwv4PQg9WeLuRlQPIjDQ6L+4hGP8Tv
+	 063FOaPeslswNZh6zpEV06G871dRfZkLoQ2LbSpl+dW0sZTe3lwDP/DgrNL0imOSZL66o
+	 7Eir6sNbFwFOD9GDtroqgNtN6CUx4xi37Gja/D6zoJHGIJx6e8msLiH2xNnPe1JIbcpQO
+	 BXO2NQnztOuHfYqJZXOeCY4ZfW8ve9XaDHoLlLk+qh2eZMImn3dZBpcBHAA/da+XWoyK2
+	 Ix92EH+a1L/TKI3a2/L3SsQUtWoDWAhdc3aVGmE2a9VkLM7MPMxLamXDkDEBhlMBmHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iKhuw483;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lKF1us6z;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3927606A31F
-	for <oe-lkp@lists.linux.dev>; Mon, 28 Dec 2026 05:29:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3927606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AAB6606A31F
+	for <oe-lkp@lists.linux.dev>; Mon, 28 Dec 2026 08:34:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AAB6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iKhuw483
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lKF1us6z
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bf3936422aso2252465e9.0
+        for <oe-lkp@lists.linux.dev>; Mon, 28 Dec 2026 00:34:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798435750; x=1829971750;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=m1s1znj7pFApgve5oAXZW5fz/2L7IOVu3LY9XejhKg8=;
-  b=iKhuw483g4MHwrh41GNzZC3Q8DjrgbEMVK0BSHuXmGAP55iKaBEx0Xwg
-   dswChChENAIJDRk94ZmWCFs+B/7twARU2tvxFbuE041BzMkgQJSV/GSI/
-   4jcSBmj6MlMNrN8ipLxYBRPpwG8FsBWzhwHVMqtR4CzZgJHwl29JGKXcq
-   SULUHiAYr1NCipYKGb3aBtBWvgkbBiZWqs+MUbq3HQNwPop8PdTcb3L0q
-   LEtRfMFk6pSdnwEdf8wnU+SARgSOtDttWQXVWc27z+3gJKrv3L6ks4b2q
-   iA181K6acr3RPWVWEoaQ6lMmIBsa2Ic4vZ2AaF8Jgpz7a/ASLr6JeAVX8
-   g==;
-X-CSE-ConnectionGUID: Fbh5w9DCRQ2I247SRntqrQ==
-X-CSE-MsgGUID: PlCC4WQnQWCGQ/eqMf/mLA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7271947"
-X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
-   d="scan'208";a="7271947"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 21:29:10 -0800
-X-CSE-ConnectionGUID: uxOlKhjYQLuJZlswlPHWAw==
-X-CSE-MsgGUID: r1+iwWUVQ8GATe3l/rObCA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
-   d="scan'208";a="20151813"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 21:29:04 -0800
-Date: Mon, 28 Dec 2026 13:29:01 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Lorenzo Stoakes <ljs@kernel.org>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
-	Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>,
-	linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
-	yi1.lai@intel.com
-Subject: [linus:master] [mm/vma]  e59c9a971a:  vm-scalability.throughput
- 14.2% regression
-Message-ID: <20261228114338.f135a93c-lkp@intel.com>
+        d=gmail.com; s=20260707; t=1798446859; x=1799051659; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q5F9d9w93KGe+EL4LCTGbyn03JUz96I6TsmEU9be6ts=;
+        b=lKF1us6zgT0OhlWS7zv7P5VRl4Cm9LjdmokpXIKGEow/b8l5z1nLGASEiJNoisayPY
+         F/2mkWwA2Nmjv8eWetYI0J9kYwgWxmAXrDjTApHXqCugvOt8cbSbQb3yIDulpe7sZwcM
+         B2DNUmeD1aXksW0E6THLNETNLe579bFp2gxA4nh11svzqHzZytI9qDCoWYoc5lNNEJe0
+         2zC9sCxpzs9OcoNN0OYgxqjoY8vOUFy6Wl5Jlx3OUIHQr++dwDFcJYVv+U0OtJ+cvwCy
+         khPehrTWpd7XuqoH23Pchdzb7/WL4O39ligcrcTb80cnXhMsK4rnlHrzO/eCkqVKYFfO
+         iDcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798446859; x=1799051659;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q5F9d9w93KGe+EL4LCTGbyn03JUz96I6TsmEU9be6ts=;
+        b=HSoonDmstvvS4YRTznlJ69tJ1uloQ6/jKEZrxa/yuBcp0YSN/gU6yawSDzgaE1wwjv
+         WkgvKvTDpPmZXbOO+2fbsbtGrul5BDALev8jxO4BZUSArSrfRvn3DRKNWWQcGE1QwD2R
+         ELlhrToFIlp9hoU69zXEZzNz+ecPAXdmjoJi0x0CrCOK9eL5CMgKeJJGGJLGK9alN7zv
+         g6ZXfUUi5j4Lx0vBCOBiNvya2M62QUS5VSF8u/0UzYRunN/LIWSMgaSeBmfp2JDD/jFs
+         V80GDeQtoNoAfJvEvY9oyCSAk3Dk/vQIFlXDurlr1WTe1ReM0VlaeEHCQyZpknzt0f8b
+         DyAQ==
+X-Forwarded-Encrypted: i=1; AL+hErETLWzaT0gwxxzDl8Ts7guf0yBQFdahsEB55UiN4x29ufPDsyFG6xkFLsH++j/yCaGOo4BlvKk=@lists.linux.dev
+X-Gm-Message-State: AB4q+uE7kZnSvqi5nd6eryfB/P+6ZSqfcxJQMyV1Ih0AT/7CBWedPm6z
+	K/qkbzvPG1crwZnUr0Fz2PvNF1XOrcL6DK8iEiBOqu2C15B9RUdRhz1e
+X-Gm-Gg: AZFdTZfzqIjRXgnu40sxbdgej2PLqwg/QWlH9nAodUfLTvImIHGxMOutD01d43uglgE
+	D2XkUs2JzUxLHLt2DQidbbiEAYnP5ypIGlc6gzqciguQ2ILOdurbDyOxp3Vn57zSulPdQvP+Dwu
+	pHfbd/OQIi5SMWvjAM2BbghUbZG87goJE2XyroRfcAjpFz6pejDOMnW4BDQV4PjqzR6079Pgk0I
+	/PFu+IBFEIHLnkVe04w1dsqew9jhLLIghwW/L3O+zEJ4MbSZFjPdBY6J7+PpADankZ8G0l1TPjx
+	OYPRLaDoYyCa3MZnB0PFEj4Uv/oMl+pNRnRMjCeq658CN1zWlJ8HVIiSrvx1akSfwEpoRE/Eaz6
+	wLGCv4W9fkn0FgdUholwwswBU/nOnf/7iFa9TlwI0RS/is35qI1SEzqQDerLJ6mH0pgUBYxDpCz
+	1/vllZ2jS7VVe6IczxTkz94DrETy+ExAk+9+O6xbSziG8uNoVyNWIeRpMN3G67IwZ2IukX4gYJD
+	fNFaEUyZ5rt9d/8aXb9YLLVeTZQ9GJyjI8T9/+Gmp+EdDDHFxKXDg0VDdYyeZc+sGQFXQajmvz6
+	oU76sHZRu2wjQL7zbsVgs2rUn1HfY+bNulcAcyrGS5LozRBGCWhWWPygdp1ZjMkMx4AsMuKly4n
+	v69hLKXdpuHpaxT0GoacCFW/giMUrm0XDD94=
+X-Received: by 2002:a05:600c:3b05:b0:4a3:59c9:a756 with SMTP id 5b1f17b1804b1-4bdcf8bd559mr323006305e9.6.1798446858798;
+        Mon, 28 Dec 2026 00:34:18 -0800 (PST)
+Received: from dohko.chello.ie (188-141-5-72.dynamic.upc.ie. [188.141.5.72])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm740606085e9.13.2026.12.28.00.34.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 00:34:18 -0800 (PST)
+From: David Carlier <devnexen@gmail.com>
+To: ltp@lists.linux.it
+Cc: pvorel@suse.cz,
+	xuyang2018.jy@fujitsu.com,
+	yi1.lai@intel.com,
+	lkp@intel.com,
+	oe-lkp@lists.linux.dev,
+	brauner@kernel.org,
+	David Carlier <devnexen@gmail.com>
+Subject: [PATCH] syscalls/pidfd_getfd02: Use an invalid flags value that stays invalid
+Date: Mon, 28 Dec 2026 08:34:15 +0000
+Message-ID: <20261228083415.140183-1-devnexen@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: oe-lkp@lists.linux.dev
 List-Id: <oe-lkp.lists.linux.dev>
 List-Post: <mailto:oe-lkp@lists.linux.dev>
@@ -89,70 +100,45 @@ List-Unsubscribe: <mailto:oe-lkp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-lkp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
 
+The invalid flags case passes 1 and expects EINVAL. Kernel commit
+53185181cd59 ("pidfd: add PIDFD_GETFD_NO_SHARED_FILES to pidfd_getfd()")
+made that bit a valid flag. As the test targets its own process, the
+call now fails with ELOOP instead.
 
+Set all bits, which is rejected with EINVAL on old and new kernels.
 
-Hello,
+Reported-by: kernel test robot <yi1.lai@intel.com>
+Closes: https://lore.kernel.org/oe-lkp/20261228092435.5b620084-lkp@intel.com
 
-kernel test robot noticed a 14.2% regression of vm-scalability.throughput on:
+Signed-off-by: David Carlier <devnexen@gmail.com>
+---
+ testcases/kernel/syscalls/pidfd_getfd/pidfd_getfd02.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-
-commit: e59c9a971a9f4924b54e8abad3f5395c389f3f0f ("mm/vma: make MAP_PRIVATE-mapped /dev/zero mappings truly anonymous") https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
-
-testcase: vm-scalability
-config: x86_64-rhel-9.4
-compiler: gcc-14
-test machine: 512 threads 4 sockets Intel(R) Xeon(R) 6768P  CPU @ 2.4GHz (Granite Rapids) with 128G memory
-parameters:
-
-	runtime: 300s
-	test: anon-r-rand-mt
-	cpufreq_governor: performance
-
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/20261228114338.f135a93c-lkp@intel.com
-
-
-Details are as below:
--------------------------------------------------------------------------------------------------->
-
-
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261228/20261228114338.f135a93c-lkp@intel.com
-
-=========================================================================================
-compiler/cpufreq_governor/kconfig/rootfs/runtime/tbox_group/test/testcase:
-  gcc-14/performance/x86_64-rhel-9.4/debian-13-x86_64-20250902.cgz/300s/lkp-gnr-4sp2/anon-r-rand-mt/vm-scalability
-
-commit: 
-  fe73aa910e ("mm/vma: only permit MAP_PRIVATE /dev/zero to be mapped anonymous")
-  e59c9a971a ("mm/vma: make MAP_PRIVATE-mapped /dev/zero mappings truly anonymous")
-
-fe73aa910ea53ed5 e59c9a971a9f4924b54e8abad3f
----------------- --------------------------- 
-         %stddev     %change         %stddev
-             \          |                \  
-    593545           -14.6%     506905        vm-scalability.median
- 3.038e+08           -14.2%  2.608e+08        vm-scalability.throughput
-     42639 ±  2%     +28.7%      54882 ±  8%  vm-scalability.time.involuntary_context_switches
-     40776            +2.9%      41943        vm-scalability.time.percent_of_cpu_this_job_got
-     56.87 ± 13%   +1906.2%       1140 ±  5%  vm-scalability.time.system_time
-      7744            +3.2%       7989        vm-scalability.time.user_time
-      2342 ±  7%     +29.4%       3030 ±  4%  vm-scalability.time.voluntary_context_switches
-
-
-Disclaimer:
-Results have been estimated based on internal Intel analysis and are provided
-for informational purposes only. Any difference in system hardware or software
-design or configuration may affect actual performance.
-
-
+diff --git a/testcases/kernel/syscalls/pidfd_getfd/pidfd_getfd02.c b/testcases/kernel/syscalls/pidfd_getfd/pidfd_getfd02.c
+index a1ede7a92..ce8f9660a 100644
+--- a/testcases/kernel/syscalls/pidfd_getfd/pidfd_getfd02.c
++++ b/testcases/kernel/syscalls/pidfd_getfd/pidfd_getfd02.c
+@@ -10,7 +10,7 @@
+  * - EBADF pidfd is not a valid PID file descriptor
+  * - EBADF targetfd is not an open file descriptor in the process referred
+  *   to by pidfd
+- * - EINVAL flags is not 0
++ * - EINVAL flags contains unknown bits
+  * - ESRCH the process referred to by pidfd does not exist (it has terminated
+  *   and been waited on)
+  * - EPERM the calling process doesn't have PTRACE_MODE_ATTACH_REALCREDS permissions
+@@ -35,7 +35,7 @@ static struct tcase {
+ } tcases[] = {
+ 	{"invalid pidfd", &invalid_pidfd, 0, 0, EBADF},
+ 	{"invalid targetfd", &valid_pidfd, -1, 0, EBADF},
+-	{"invalid flags", &valid_pidfd, 0, 1, EINVAL},
++	{"invalid flags", &valid_pidfd, 0, -1, EINVAL},
+ 	{"the process referred to by pidfd doesn't exist", NULL, 0, 0, ESRCH},
+ 	{"lack of required permission", &valid_pidfd, 0, 0, EPERM},
+ };
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.55.0
 
