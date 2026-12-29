@@ -1,109 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798451447;
-	b=fp7TDrnh4melwI4KeyEJiZLM1UxNfRMZlsvGDVnHnVhdT1KJz7HNvpxhgLka2FFxWmfF
-	 Dm7r17m6D6QnqF8mEgtNAOPZbdFtgO4G2StjFgs1eUgAHSIPze2vDMEA6JnM3DBCVN+Ch
-	 710U087jf2BhkZuL2qW5UowFtlQ6oMoAtn8nojy4NHw9ZdLn//dGn75SrFXrzmbsYq8lB
-	 kZGJsvmzLMzdevacWc662gmcf6ML34pLWp2Bl8+G4QaCWxDyV9Y/IigC7qHZtw4S7y3hr
-	 d4mqH2ejiWTj3do/1NCbyAMEMVSRe5/4TAnIPHy3usOOJR7CIwjIeDmOq1kS/bOoLkw==
+	t=1798513670;
+	b=OuBMLEGN+xmiRB8SjBkCSGeuSgybfsA3LK/jPwqW0FFueZu9K/mZbYzJHvsmqGlSM1i1
+	 l53Exs0aOfrC8jpptfo3msPxlq9IxPZEJJ+sjU6Rmd50xjdq2Rsupc1FSeZnkWXpMj1pV
+	 /J7bIqJuhsGTcuEKXZsdp/AyndyawEtgKC1Zm1jaDbkyFfof2yTnmS4y+y5PyVw2bUZxH
+	 gKYzriImNqi36wfaIDhMT0KssB7nZP+Xt0ksAVqxzrPZV45fL0zJFf3fSDLahMxE/tfgf
+	 ghqTL40bC5/s0EdhsMP7nDIRDR/ABGe/dxE/0b5F98HiOEQ9663EUjnqpjaif7bA/uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798451447;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=FViUvcrayto2gemEt2JydwlmaS1MWIgHISg7qlw5vy8=;
-	b=K+qIWR1ua9lnOhBw3UTrSXpVDgRioNz6F8OL0jX0DA3sraRJqlumP7uVt4dEXlDScAS8
-	 Uh4PhYOJHVRaGCTvt/wm/W51SRJ/W3wZ/slR/PwqRyby0os/u+O2CnqlG1zXvKxuwD8BL
-	 iYzKNTHbUVh1UHQynWlzbifgJLbf73dRRD60CvFXgGbKjKX19Z9KUt5inuibLaU+Kksw6
-	 ajJNeSQil7l6aTNVxi2pVUb/M5q/ajQ1jXLTP1Dcc9DymMYzIrDKI76vsyqXOal/x3sTu
-	 JoPohIXQYERSoBqS5NHavstZFu9gj3Z1Kz6it96A2YFL1XxlcqeF1Qy7AwotGiWuKsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798513670;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=LuSftkzbi9TcVX48wfbQ4bFQF+qOQt3zMYBuTKeSzvA=;
+	b=EPQXKADFtTKZ/K1P5T6qG7iog7yl0UliQQgvcK7gY0eXCKV9E3ALLCmSORt4PX/9X56N
+	 LcSNzEg1qf2kchSY1GVRo36sGwbLcY2rexnmLSYyNYBtniYFySaaEN3x8sH9/6OUz/807
+	 lLTLNJ+FznPCtQ0ZotlhW2J/oDoFGhakBjluKvv88UUMGyrvttNqXkIqd3lYHHGpP5852
+	 TrF0fybOgrLmD7kLH8aScp5q1fyEUZVc0NjxM0TMWtyRcQIdsa02VYS1flbd5METZLymv
+	 pfoMhnKKpxB1i7cJ43RecxyA3sv3c2Db2enQv5ZOQpHpV6mZn8HBkhN676zHT1crYXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=NVkDpG15;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=j8rCEnOO;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SuUZZ6Sg;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=GXC9tYUL;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KByekYct;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C4C8606A31F
-	for <oe-lkp@lists.linux.dev>; Mon, 28 Dec 2026 09:50:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C4C8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11EE6606A335
+	for <oe-lkp@lists.linux.dev>; Tue, 29 Dec 2026 03:07:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11EE6606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=NVkDpG15;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=j8rCEnOO;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SuUZZ6Sg;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=GXC9tYUL
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 3643D21C91;
-	Mon, 28 Dec 2026 09:50:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1798451444;
-	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
-	 cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FViUvcrayto2gemEt2JydwlmaS1MWIgHISg7qlw5vy8=;
-	b=NVkDpG15/+IpVx8XSe6YMIqO9l+dY8E8AejnQHod+pMDoI/SH+J0u/FoyCMJhguYIvLvSE
-	vehhkMclltqE1ANiWqya/0n5OEYmauNUZZyN+Qngxv9gWDNBWzT+LZ4jbMzjXFlrUqJrWz
-	3bctPmF8piF/FUxbmgq1Ir/0eqH/OCc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1798451444;
-	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
-	 cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FViUvcrayto2gemEt2JydwlmaS1MWIgHISg7qlw5vy8=;
-	b=j8rCEnOO52Z3BAWAI9+1y7NefGgY1tX5/mjqFso8dARp53RafZ4KCsvkmxL2BCluw+/whI
-	G0irN3O2BJWaAuCA==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=SuUZZ6Sg;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=GXC9tYUL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1798451443;
-	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
-	 cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FViUvcrayto2gemEt2JydwlmaS1MWIgHISg7qlw5vy8=;
-	b=SuUZZ6Sgn5bhZfPaX30cn0kgWzraY1lB+Hy+MAlj/bVqW3HLv1okmO4IalOXxlFUH2ibAJ
-	KGBQ4lB2ZIzGsETCkOo7QEb+F1lRLwaUaZ1i0rXrEAKbzm0D4xfhf/vZw+fTJLCAw2d3J9
-	Bh5jSd1m+AXAhErWyZoOEo2mv8dNEU0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1798451443;
-	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
-	 cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FViUvcrayto2gemEt2JydwlmaS1MWIgHISg7qlw5vy8=;
-	b=GXC9tYULh1rGvpP0Le6Qs+H4sy5fvgkERuwnnYGCJey8DKMcZ96wfBALBzksWa/A74SihL
-	W+jISFWpBHEPrPDg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 6356D1344F;
-	Mon, 28 Dec 2026 09:50:42 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 58LhB/IwMmtpUAAAD6G6ig
-	(envelope-from <pvorel@suse.cz>); Mon, 28 Dec 2026 09:50:42 +0000
-Date: Mon, 28 Dec 2026 10:50:32 +0100
-From: Petr Vorel <pvorel@suse.cz>
-To: David Carlier <devnexen@gmail.com>
-Cc: ltp@lists.linux.it, xuyang2018.jy@fujitsu.com, yi1.lai@intel.com,
-	lkp@intel.com, oe-lkp@lists.linux.dev, brauner@kernel.org
-Subject: Re: [PATCH] syscalls/pidfd_getfd02: Use an invalid flags value that
- stays invalid
-Message-ID: <20261228095032.GA268565@pevik>
-Reply-To: Petr Vorel <pvorel@suse.cz>
-References: <20261228083415.140183-1-devnexen@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KByekYct
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798513668; x=1830049668;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   in-reply-to;
+  bh=LuSftkzbi9TcVX48wfbQ4bFQF+qOQt3zMYBuTKeSzvA=;
+  b=KByekYctL4DyeoXC9s8pMd9IoPRfwHPFonQQvP1si+rdv1B50VJl1YAL
+   opaWTQTiKAcYde1vcSy23c2CMcaHSSVQi7MvHUcExGNjcggaolAaRxYEm
+   6U9yoNytc9dqa8XCTzvvbwCB88hbN8gqP97Z4nw97oVuY6e5IpxDYoBvJ
+   bFXK4IPkMfEnEDHvfkO4HCqcSbe2USb1TvwYz4ZeLqIUWOZiuMEANlTT3
+   LnIbeAdtdt2HHjaPwrtEp0in05BTFrKnIlZUb/C+JfBH6VC/KqptPxaSq
+   jajop41B3aO34x7mxwQaV9m5i/WRVUw3rJbGmHkaw7vTwpTUqEx1T3HOh
+   g==;
+X-CSE-ConnectionGUID: Jw8ojxsvS7ayEzh1nQ4ZBg==
+X-CSE-MsgGUID: NNxYuSOQRhKAhHcomiu7SA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7387833"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7387833"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 19:07:35 -0800
+X-CSE-ConnectionGUID: gxI7sFnWS4WsD+XRBuA3Hg==
+X-CSE-MsgGUID: 3xUXKWsQQDSP3tuNQnrXEw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="20664050"
+Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 19:07:32 -0800
+Date: Tue, 29 Dec 2026 11:07:28 +0800
+From: kernel test robot <yi1.lai@intel.com>
+To: jipinghuang <jipihuan@qti.qualcomm.com>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-pm@vger.kernel.org,
+	rafael@kernel.org, daniel.lezcano@kernel.org, rui.zhang@intel.com,
+	lukasz.luba@arm.com, pxiao@qti.qualcomm.com, manaf@qualcomm.com,
+	m@qti.qualcomm.com, jipinghuang <jipihuan@qti.qualcomm.com>,
+	yi1.lai@intel.com
+Subject: Re: [PATCH] thermal: step_wise: Honor trip hysteresis when releasing
+ mitigation
+Message-ID: <20261229104846.7fdd65b2-lkp@intel.com>
 X-Mailing-List: oe-lkp@lists.linux.dev
 List-Id: <oe-lkp.lists.linux.dev>
 List-Post: <mailto:oe-lkp@lists.linux.dev>
@@ -115,60 +83,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261228083415.140183-1-devnexen@gmail.com>
-X-Spamd-Result: default: False [-12.71 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	HAS_REPLYTO(0.30)[pvorel@suse.cz];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_SOME(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	ARC_NA(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	MISSING_XM_UA(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:dkim,suse.cz:replyto,intel.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	DWL_DNSWL_BLOCKED(0.00)[suse.cz:dkim];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	REPLYTO_EQ_FROM(0.00)[]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -12.71
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 3643D21C91
-X-Spam-Flag: NO
+In-Reply-To: <20261223102412.3404975-1-jipihuan@qti.qualcomm.com>
 
-Hi David,
 
-> The invalid flags case passes 1 and expects EINVAL. Kernel commit
-> 53185181cd59 ("pidfd: add PIDFD_GETFD_NO_SHARED_FILES to pidfd_getfd()")
-> made that bit a valid flag. As the test targets its own process, the
-> call now fails with ELOOP instead.
+Hello,
 
-> Set all bits, which is rejected with EINVAL on old and new kernels.
+kernel test robot noticed "Oops:general_protection_fault,probably_for_non-canonical_address#:#[##]SMP_KASAN_PTI" on:
 
-> Reported-by: kernel test robot <yi1.lai@intel.com>
-> Closes: https://lore.kernel.org/oe-lkp/20261228092435.5b620084-lkp@intel.com
+commit: 094394513952884663954ad73766eb68bf19fe9d ("[PATCH] thermal: step_wise: Honor trip hysteresis when releasing mitigation")
+url: https://github.com/intel-lab-lkp/linux/commits/jipinghuang/thermal-step_wise-Honor-trip-hysteresis-when-releasing-mitigation/20261223-022412
+base: https://git.kernel.org/cgit/linux/kernel/git/rafael/linux-pm.git thermal patch link: https://lore.kernel.org/all/20261223102412.3404975-1-jipihuan@qti.qualcomm.com/
+patch subject: [PATCH] thermal: step_wise: Honor trip hysteresis when releasing mitigation
 
-Thanks for your fix, merged.
+in testcase: blktests
+version: blktests-x86_64-3b78362-1_20261217
+with following parameters:
 
-FYI LTP ML requires subscription for posting, I added your mail into allowed
-senders.
+	test: loop-group-00
 
-Kind regards,
-Petr
+
+config: x86_64-rhel-9.9-func
+compiler: gcc-14
+test machine: 4 threads Intel(R) Core(TM) i5-6500 CPU @ 3.20GHz (Skylake) with 32G memory
+
+(please refer to attached dmesg/kmsg for entire log/backtrace)
+
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <yi1.lai@intel.com>
+| Closes: https://lore.kernel.org/oe-lkp/20261229104846.7fdd65b2-lkp@intel.com
+
+
+[    5.026106][    T1] Oops: general protection fault, probably for non-canonical address 0xdffffc0000000080: 0000 [#1] SMP KASAN PTI
+[    5.026108][    T1] KASAN: null-ptr-deref in range [0x0000000000000400-0x0000000000000407]
+[    5.959121][   T10] tsc: Refined TSC clocksource calibration: 3192.006 MHz
+[    5.959154][   T10] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2e02ca5091a, max_idle_ns: 440795219104 ns
+[    5.959167][    T1] CPU: 1 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.4.0-rc7+ #1 PREEMPTLAZY 
+[    5.959167][    T1] Hardware name: Dell Inc. OptiPlex 7040/0Y7WYT, BIOS 1.8.1 12/05/2017
+[    5.959167][    T1] RIP: 0010:get_target_state (kbuild/src/drivers/thermal/gov_step_wise.c:38)
+[    5.959167][    T1] Code: 48 c1 ea 03 80 3c 02 00 0f 85 65 03 00 00 48 b8 00 00 00 00 00 fc ff df 4c 8b 7b 18 49 8d bf 00 04 00 00 48 89 fa 48 c1 ea 03 <0f> b6 04 02 84 c0 74 08 3c 03 0f 8e 06 03 00 00 48 8d bd 40 03 00
+All code
+========
+   0:	48 c1 ea 03          	shr    $0x3,%rdx
+   4:	80 3c 02 00          	cmpb   $0x0,(%rdx,%rax,1)
+   8:	0f 85 65 03 00 00    	jne    0x373
+   e:	48 b8 00 00 00 00 00 	movabs $0xdffffc0000000000,%rax
+  15:	fc ff df 
+  18:	4c 8b 7b 18          	mov    0x18(%rbx),%r15
+  1c:	49 8d bf 00 04 00 00 	lea    0x400(%r15),%rdi
+  23:	48 89 fa             	mov    %rdi,%rdx
+  26:	48 c1 ea 03          	shr    $0x3,%rdx
+  2a:*	0f b6 04 02          	movzbl (%rdx,%rax,1),%eax		<-- trapping instruction
+  2e:	84 c0                	test   %al,%al
+  30:	74 08                	je     0x3a
+  32:	3c 03                	cmp    $0x3,%al
+  34:	0f 8e 06 03 00 00    	jle    0x340
+  3a:	48                   	rex.W
+  3b:	8d                   	.byte 0x8d
+  3c:	bd                   	.byte 0xbd
+  3d:	40 03 00             	rex add (%rax),%eax
+
+Code starting with the faulting instruction ===========================================
+   0:	0f b6 04 02          	movzbl (%rdx,%rax,1),%eax
+   4:	84 c0                	test   %al,%al
+   6:	74 08                	je     0x10
+   8:	3c 03                	cmp    $0x3,%al
+   a:	0f 8e 06 03 00 00    	jle    0x316
+  10:	48                   	rex.W
+  11:	8d                   	.byte 0x8d
+  12:	bd                   	.byte 0xbd
+  13:	40 03 00             	rex add (%rax),%eax
+[    5.959167][    T1] RSP: 0000:ffffc90000037568 EFLAGS: 00010202
+[    5.959167][    T1] RAX: dffffc0000000000 RBX: ffff888111019e00 RCX: 0000000000000000
+[    5.959167][    T1] RDX: 0000000000000080 RSI: 0000000000000001 RDI: 0000000000000400
+[    5.959167][    T1] RBP: ffff888110fc2800 R08: 34f72c234f72c235 R09: ffff888112130400
+[    5.959167][    T1] R10: ffff8881121302f0 R11: ffffffff82035d50 R12: 1ffff92000006eae
+[    5.959167][    T1] R13: 0000000000000000 R14: 0000000000000001 R15: 0000000000000000
+[    5.959167][    T1] FS:  0000000000000000(0000) GS:ffff88873751d000(0000) knlGS:0000000000000000
+[    5.959167][    T1] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[    5.959167][    T1] CR2: 0000000000000000 CR3: 000000081aa72001 CR4: 00000000003706f0
+[    5.959167][    T1] Call Trace:
+[    5.959167][    T1]  <TASK>
+[    5.959167][    T1]  ? fair_share_manage (gov_fair_share.c:?)
+[    5.959167][    T1]  ? thermal_trip_is_bound_to_cdev (kbuild/src/drivers/thermal/thermal_helpers.c:49)
+[    5.959167][    T1]  thermal_zone_trip_update (kbuild/src/drivers/thermal/gov_step_wise.c:106)
+[    5.959167][    T1]  ? thermal_zone_set_trip_temp (kbuild/src/drivers/thermal/thermal_core.c:299)
+
+
+The kernel config and materials to reproduce are available at:
+https://download.01.org/0day-ci/archive/20261229/20261229104846.7fdd65b2-lkp@intel.com
+
+
+--
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
+
