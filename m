@@ -1,60 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798726550;
-	b=nPGns125QLJRkLX84+dM0CmZGwKAe5CaFvtzX6E5bm2CdKKcht6cnqt2LfhQKUr5G6iI
-	 zbxT92M2er26lrkP6OQmbofwzljL/AJRng7uFIRDKZwrdUUpjnE0RMitWwzZl9/peiPiN
-	 /fJYVVHErXK4nI6DR9XKupLPUY6e841vWwHxgJfkULImuhhIsrldTweUoI/nei7TpXVYA
-	 7NTJ5jwNMvPROlPU4UbTWzgm7xY2zyTIynjEV8+I+aAP+rofnXww22rk7LZYRR+7oUtXi
-	 v1UI7+rySFaTJkDEWYFQLcDswyl9ACJoPgZHyt6lnoueKEhLHEYYNIEgq8bJF6a9ojA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798726550;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Rspamd-Server:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=h3by4B9dIEBuzwKdMv5WpKWGQDAwzeMejwaB939Q0mg=;
-	b=tigAPoF9usk7eKEoXTLx/giAgpVVpTsXGgMMbjEmAtLyVJHg8LW1pI4pWlVWhRcyYdBS
-	 3GefHgnvUKVendSVC414B0jwGZtF7nw4TJVhCyC2SV+akCSOJccEZ+2od1VW1M1h+ggZe
-	 ux81pb1QFet1lX747PMf0lOtlozCKlF8FjF/hpq/dxMTjGiTFxvLy2Ps4NgVEOhMIMP+W
-	 yQYdr2t079xisONrSvo+kvJnx63rOXJqZiCSKUZeP0qwgo0w0zguFYlKOH4oz+YFmwNTB
-	 VtZ9fHRZq3HJs34XgfOi1QtRewXvwLOPoYFETFpHyMHTpgRYKYMxVNernO0Y8p8FyaQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=ehZ42kUF;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.20
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798861257;
+	b=AT4kLXgy1Py+/Q7OAiIIiJRJkCuibFSIZaWaZu/yxKp3tgetBCvfkLIc6ewDCmeWu1H+
+	 YdJ3C3mqJC07e5oeNTvAqpz2k9xcKR1eu4UmAoH14jN0dOee0E+/BeTxipZhxJYqGcHNQ
+	 r/N0qmAyEnPhbFUDb8bvGbZ8sxybkhreC7KRB8K8xXn3i7zrOjyxyZ/k3HfWkAvk3MtEc
+	 tKed6btPJLzgERmUeT3n27vs8aqoGv9WYrpxOvdb8XwL8Exitj8YMmUw4n4AVEaFFmfct
+	 F/Fgi5B46U7cl+Z46MODGvtcWx488B5zlbjwtffmEftCyAuOzLQQiG0ZH8Dt7l98jgw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798861257;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=ESQYnEZXUDMzG5ZRl1uLWdzl4L6GdiVA//Jcfite6xY=;
+	b=t3N+S0D5J7PGUtpIjFLfb5RknUyTD+/kjOj9K9mduXrI7GDWDkY6CDuv/QztTBLUdg+p
+	 ygAV/n9k+KD3d7PbOZhbCMXHi0NgDG1h6dJ2D34VlUjGvwDijMfR6SHuTX2qJ83ECx65q
+	 0KWgdh1BAah5/3BEkPkTrPVSiAGmZ/8Ko+G4+AzYQfUAEF/wIt9hncztJj/SLkin5JFDV
+	 LbSRsJnitiXfTCk/EUKqChUgVORpzVtya0u/r11sDZl3ZDHPKetL1H+c6EPGxqHSSLQK/
+	 4wiFcj6ccUaXjDgKtBrxy9zhDqq26Ny3lhDQHZaHdD5KYEn6/MO12067LB2roQweRUg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TSqaXrfI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50DCA606A684
-	for <oe-lkp@lists.linux.dev>; Thu, 31 Dec 2026 14:15:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50DCA606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA77606A31F
+	for <oe-lkp@lists.linux.dev>; Sat,  2 Jan 2027 03:40:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBA77606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=ehZ42kUF
-Received: from omf09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 0B060802AF;
-	Thu, 31 Dec 2026 14:15:47 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf09.hostedemail.com (Postfix) with ESMTPA id 9C52F20025;
-	Thu, 31 Dec 2026 14:15:44 +0000 (UTC)
-Date: Thu, 31 Dec 2026 09:15:43 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: kernel test robot <yi1.lai@intel.com>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
- Masami Hiramatsu <mhiramat@kernel.org>, Mark Rutland
- <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Andrew Morton <akpm@linux-foundation.org>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Alexei Starovoitov <ast@kernel.org>, "Paul E.
- McKenney" <paulmck@kernel.org>, linux-trace-kernel@vger.kernel.org
-Subject: Re: [linus:master] [tracing]  a46023d561:
- BUG:unable_to_handle_page_fault_for_address
-Message-ID: <20261231091543.23f23d08@gandalf.local.home>
-In-Reply-To: <20261231063859.2665cf72-lkp@intel.com>
-References: <20261231063859.2665cf72-lkp@intel.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TSqaXrfI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798861255; x=1830397255;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=ESQYnEZXUDMzG5ZRl1uLWdzl4L6GdiVA//Jcfite6xY=;
+  b=TSqaXrfItoGIytaYyYb5/yfMlJJ7wVioApUlFEl/ShnW3V7POEi9i6VW
+   HeiEpcSZQSAMjkSQtpplHSDl/NWRyld7HfL7CFskHqy9bX8LW6KYP+YFv
+   9/K1Wi1UJnuo3waHAm504BvlL/hP2rQgX91Obz+wsrjfEqzEF7WdkUAzZ
+   YwWa/KKxhjOIRBDmKtIdccEouoJ6NdH4DZw8RBD6uVVSg2qG5Q3xcGeq8
+   WDFz02FLLuDdRSq4GfSMGKBIdCcP0pbVb7jFllKbZB8dK2Bpc5kJBV6TV
+   elJ//nse1anXgwki8uRZ26FIEa3MkpIMqFAQtrDk2bsvFEi3lS6mBZehG
+   g==;
+X-CSE-ConnectionGUID: b4l/YZgLQ5Cb9Yk5PbNLog==
+X-CSE-MsgGUID: BK710q9NSBmuOaeGuedtug==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7738691"
+X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
+   d="scan'208";a="7738691"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 19:40:54 -0800
+X-CSE-ConnectionGUID: 7jGyl7USR5CPHMvl2ONkMw==
+X-CSE-MsgGUID: T8slCYNwTj2D/KgLTV0q2Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
+   d="scan'208";a="19030412"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by orviesa009.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 19:40:54 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Fri, 1 Jan 2027 19:40:53 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Fri, 1 Jan 2027 19:40:53 -0800
+Received: from PH0PR06CU001.outbound.protection.outlook.com (40.107.208.21) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Fri, 1 Jan 2027 19:40:53 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YV8S/tVTTe2qttHeNwNI1QUpPkGnmV08v0f85Z5ytCvQbfDPHtC3XLUpkNiJQGwvOBwyQ/WPcbQ3figDfe6YqF0p+1qk12n2qEP5vWR9W2EeD32fDQT6BJMyOp4hhJtpP6JUROSPXZ5teiA0XnyeIsGQbIV4dbFtSp1UKM6XUMwDuYf5UrmF1bx9ZOjF5anczR7IXlZRTY8Jd9FCt4IU3t2JQ8u7WR0kAmhyHz3BydiQs57jVqyxNsCfTdMwpVf0kqPNIRcLnyrCUOCCDJhmgI1r6KEfaZGZXezAuMnOOqKohuxI7TYqOPRAWd9IlrVvV4BamszhMc2q+YkMkvB4fw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ESQYnEZXUDMzG5ZRl1uLWdzl4L6GdiVA//Jcfite6xY=;
+ b=UJArMxzuug8veIJX6qh4A2SE51cA4EG1gai6isxvlUyDVUeAmoOWZnAJlV7RydFbCuUb6n/lqSVZOrC/N3eZXaUJF2L7Tv6CZ80VnI/7o92hMCm/6t9GXbnMhIRODjRTjBALhjc6UI//ia3qPHnfW5Krs5NsM3c4AaDDUkThtxzuhJHLahy1KbNJ/xbKrvNaujpuggugADsQIvgiblZJApwOdSrGHsVP8ZrI5wSpRFxbaGX9uUx9saOdFwbi7SzIIDTU5cpV/vINORPKhfEv0ECi2WpR361YtSB6OwBKP+xYlX1S9a0MM2r+l61/r2sN2bjMBXaDPRehOEj0GS3CLQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DS6PR11MB362586.namprd11.prod.outlook.com (2603:10b6:8:4c4::14)
+ by PH7PR11MB8552.namprd11.prod.outlook.com (2603:10b6:510:2fe::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.10; Sat, 2 Jan
+ 2027 03:40:43 +0000
+Received: from DS6PR11MB362586.namprd11.prod.outlook.com
+ ([fe80::71a6:38f9:43ed:8f8a]) by DS6PR11MB362586.namprd11.prod.outlook.com
+ ([fe80::71a6:38f9:43ed:8f8a%4]) with mapi id 15.21.0779.008; Sat, 2 Jan 2027
+ 03:40:43 +0000
+Date: Sat, 2 Jan 2027 11:40:36 +0800
+From: Philip Li <philip.li@intel.com>
+To: Harry Yoo <harry@kernel.org>
+CC: kernel test robot <yi1.lai@intel.com>, Marco Elver <elver@google.com>,
+	<oe-lkp@lists.linux.dev>, <lkp@intel.com>, <linux-kernel@vger.kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, GONG Ruiqi <gongruiqi1@huawei.com>,
+	<linux-kbuild@vger.kernel.org>, <linux-mm@kvack.org>,
+	<linux-hardening@vger.kernel.org>, <kasan-dev@googlegroups.com>
+Subject: Re: [linus:master] [slab]  feb662d916:
+ vmalloc_error:size#,vm_struct_allocation_failed,mode:#(GFP_KERNEL|__GFP_ZERO),nodemask=
+Message-ID: <azhxtJKiwbqUuiZL@rli9-mobl>
+References: <20261231040651.6009c259-lkp@intel.com>
+ <azY8zkZDmKAxcYxy@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <azY8zkZDmKAxcYxy@kernel.org>
+X-ClientProxiedBy: BY5PR17CA0025.namprd17.prod.outlook.com
+ (2603:10b6:a03:167::23) To DS6PR11MB362586.namprd11.prod.outlook.com
+ (2603:10b6:8:4c4::14)
 X-Mailing-List: oe-lkp@lists.linux.dev
 List-Id: <oe-lkp.lists.linux.dev>
 List-Post: <mailto:oe-lkp@lists.linux.dev>
@@ -64,91 +136,171 @@ List-Unsubscribe: <mailto:oe-lkp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-lkp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 9C52F20025
-X-Rspamd-Server: rspamout04
-X-Stat-Signature: tp6btsopwxgakdy5b11w6ptu8xr74cqz
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18ofCdv5QIFshkHr1Mgc0cNzgfjgQn2A60=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=h3by4B9dIEBuzwKdMv5WpKWGQDAwzeMejwaB939Q0mg=; b=ehZ42kUF5i0CYt1C50aRQNPXlg/U8a95xo7ZIa+1qP14Anb9tDWE4aD0lH9AltFMdrc8+mk5+Bpjj9mK665oBMTBtK7Bu8v/pP6aoV79o5Der4nzyG0fQZlY1yQDwegzb/Xy3OjC1Qhdgn+t+yhLiBIptedtMM5KLvK5Zr3JCQ0=
-X-HE-Tag: 1798726544-584342
-X-HE-Meta: U2FsdGVkX1/phVjpw6N4KdqJdYrRq/txoQO+gWGPGLfuhaTmv4s9Yam75pupT9KdWl/kvlufpkE64JepOsKUBRONEiulxG6G0WL4vAgnGJ0qPFFi8rq/d2UB2h/Spppaqdm3NPATtILZDiJxSn04ClVIVL0gZ7XWNrGT7IZshGU54oL2kesEVnzsNosNS3XxBzAv38kjoE275/6KzzHCWjtHcNQfp6ZZew2nai89RPWodBeVJxVnEGVx/+roVEMM/faaq6ETn0CR652diTdOjZDbp76QYwlgzQSo/Zga7RM2grIDJj05ko5H+U4Z/heg3Y/kV0n7J+f4iWQPoj/kec29fOuCnE8XpQFRwLRJjDGo3LlzuQ4vwSrlrGS/9ybWRb4XM76494kfmCipI/HqZNWvG0xnsr++FycvPpFt43CBLAxQf4YtWzg2nHfu7bxgYS2VQuTWgLQ=
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS6PR11MB362586:EE_|PH7PR11MB8552:EE_
+X-MS-Office365-Filtering-Correlation-Id: fc738abf-2618-415d-1ebe-08df68822dcd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|7416014|376014|23010399003|366016|261223233116899003|22082099003|18002099003|10067099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261028144727099003|261021121427099003|261102123227099003|261009223027099003|6133799003|4143699003|56012099006|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: 6zASIdMtvXxffuaWw/jXKhdjUIv+Q/zBwWgtqwWhw27fo1+EKMgCu+KNb3mV2cZZ7G5DNi4cOS21dKnyvDHNwKNgHqfPyKuuuXb98MG6j1g7Nw4Pg3YPVcosyJ3M3puBPD1mbBQ+38VWyjBpWqAYa/aKOPsQ5tRzlSq07IbzNtvvrFYkeUoa+Rm+z8QVvugOexLJatzXJ2OUiXosZ0Mqv7gMjmG22AoyPGM6Ip54NtvSgfO6NirLQ27SmXS0JNuKHcirCsGYi/HR/yj+Cqd7Bpmwf50PTd85kHrC5dF1ialayFXKIi9I8AP+5yqmLRTSX4CTW7jOzZYnuzlr3WsrQLqSF8TYo9bpL2KBKJ4E1F2CR1RQ35aaHYYZ/H8tSJj5rOQbsDV1UZHhNq/GV7Bh9x+KSjHlP0KodX9HQpmw7Rcyv9dHkNsOB5Pb9wS6tibSf7P3+CaZ0wCQJFvKCcN9cILpyh07morD7mOeRP+0awC2ZJ8nDWzgm2BWRb84qjaAN7Tn5Q4dqL9bLMmDg9I9uyWS9J4ebTzdQUTqZCwZ9gYmYRNAQjUF3Hfh3QXBOShV0aN4LNHD2r56GEdjLYg56CnYlVWBbCxYPRyW2UcEHh3y/6p//+rL39FUHzzOoGMq
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS6PR11MB362586.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(261223233116899003)(22082099003)(18002099003)(10067099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261021121427099003)(261102123227099003)(261009223027099003)(6133799003)(4143699003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?d5i7vxHDYOPVBXI1I+LFV9FDNaLDtsCfmP5JDto59qUdR8tdfhagKQfEbcL5?=
+ =?us-ascii?Q?FtAZljExOSNInGE9/kM2f+LrcOGIhZsWQAc8KWQXBQCRbZDGQYDS7DzKDnkq?=
+ =?us-ascii?Q?qIh12H4pR14l7XT7trlNlnApr/IqGvYj4FB80oT+o+rXTrp7JTobZuN6Wvt+?=
+ =?us-ascii?Q?tNEArXHcbTXnykRG14R+A94nFf5tCn8EJqXDRlArqut4vTQJd92cu3CBdm2x?=
+ =?us-ascii?Q?vwnp2bozjFfnH904Xvv8+UkXUZltf0+laUuVcMm9GciWzXsGpoNge83O/rYn?=
+ =?us-ascii?Q?fLo0/Kb7lSiwdGTX95LAkOP1bPbSFkIZUSHzUpDIAxBVvxVu36awPWHVgaUK?=
+ =?us-ascii?Q?ZjI/qYKDsGGSwa8W/bBDPRYeriYYZkwpgOmUjCRDjyYrQmhumL/O4Lm1Ht7c?=
+ =?us-ascii?Q?tX7jTvMGl65JLYDg89ODC6Yw0fJiLF8cbrcKFqGuF99XCVsJbD3a3DXDf9D5?=
+ =?us-ascii?Q?XSN+HrxjawyF27kkC2ITjcQd/F6t4vB+Q4IxG4VMv1D75yhnyL3rH/UEdopb?=
+ =?us-ascii?Q?r1WJDzx3ItVifPhzXKcp0P185xlUD9tQre5XRr6cKHouyl6t6ZdSvRwi80Cw?=
+ =?us-ascii?Q?VYWK4hpXFBetIZEAI5ZoyQGjyCJW7LTkvfwSw7FJU52TmCirk72qklJUcWPx?=
+ =?us-ascii?Q?H2VRVJxZhrYhfr0NqedM73R1ou8BPRTl43KPonB7NUWrTA+jFv50JgxDS9//?=
+ =?us-ascii?Q?QVsXIpnUfHODU3hMdRi2GDxFnVczasbrBZ9pUgtSJIpHckMJSLk8Bl+PRgwT?=
+ =?us-ascii?Q?ZqjGhOHsXfOhkVr3P5pzUu7AQkVQkKFVEoaSRogreDbywf0i4g8b1jaY/mDe?=
+ =?us-ascii?Q?Aer+UOPh5bUc6Ugg7UmLYBDL/KJJsQ3JU437uKK6g4Mwpcs1BMez3zKfbubx?=
+ =?us-ascii?Q?XBRZMd4POfJh6bxRicTM/bsFaWlun3LFQPVbAe+6CO0BBIeRy4X2FBFjueON?=
+ =?us-ascii?Q?w4YICHCNihBKcd42rU7c1oKpTnG+yCniPrLXtI8gSwtgcIqZ3RhRaUCUINHk?=
+ =?us-ascii?Q?2E+FSS8Sfx3FpkdlrTV3NJFEfWb+OcaSIKj4jOklyGhjOOes8cH2tkXFw1hn?=
+ =?us-ascii?Q?nTXG9GbbM+/3C7q6vEHKss9ktVO45CZrx7iqHwooeMYr88K1Y0/HW2ginqRX?=
+ =?us-ascii?Q?ec21NGlqTCkf8lyvqGql2ElfVqZM6v98J0KcpSyOGggoBZgPyNZ0GvXYa648?=
+ =?us-ascii?Q?GPiZiIjgttacorir3MQ2Wm5kA255E8wjzklPxLbEm7kzPFlBm32yxACeOBmY?=
+ =?us-ascii?Q?6+b7jRc6APGf+q17AlIvwNmUMw0rkWWJZk5jldQz1eurf3xN/f8obYpTtl/V?=
+ =?us-ascii?Q?j54G32kMA9E1aJYCLmjns3Xxy/7t73CihRrw0WmBkdY8WBAOOZViu9zLeG+8?=
+ =?us-ascii?Q?3+FSJXgxz8u0dvHdMo4H2TyFW5DdVKMxpYMjIlJBU6Q8Z8CGJkx9N53dxXke?=
+ =?us-ascii?Q?Aa4B5aVS2tuRCdDUCI95yWo4S63PuWXe7RLCQyNvrAUYP3d92J2eVhFNa7dK?=
+ =?us-ascii?Q?v6qh6KYmZjar6Ko4fSzAETSJSs8aGlVTZtDG3lLeyq70K4xfrNp/7gbgpQWT?=
+ =?us-ascii?Q?3pMDnTSyRyYUn6l3CMTn3+A16ifKiWjFnyReAcn1CVMFBa+Vr+qQG90DdgGs?=
+ =?us-ascii?Q?ka0r9ii3WHbH8ATIQo06JH6gpNwBDLxZqVsUbLqzkMrBWEHqrXZbey7+dBF4?=
+ =?us-ascii?Q?5ie+Y0BC4O5K8RrSFz5sqOojeJKDG57pP85QE+4eHzYRqnpQdbAE9rgV1kby?=
+ =?us-ascii?Q?QjqEcJnKIw=3D=3D?=
+X-Exchange-RoutingPolicyChecked: i+Q2ydABhDdALdV3L+DhIt2VPKL7GC+yal1KtILioEus3PamjNA5Qi1ZMH4pEJukLhzhPKn4TBb8pAhFSUWgDCZD+Ez7WtOc3zbgZaMhyuw40dVccD1qB0xpthcPfuWSIHYAeTmREfRGwzlF6p8n2pjyeStccl9QnpCOdQy0mjaN8TrgutTstO9mm4xrlnQ73m5nAAVIQD18VoLBJ2qEv60+Cyhh2xYkZcPs6Ss3FPgP0ahPg2W5kKWV9GblTPMPwXXfJTEcRpi4qTTT87TY/rVHomlAnx/yLjEQHrjMoF69xvzo2uJC55yMLKfUaaFS8Vxq26mQCJeGGr2xac9iRQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: fc738abf-2618-415d-1ebe-08df68822dcd
+X-MS-Exchange-CrossTenant-AuthSource: DS6PR11MB362586.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Jan 2027 03:40:43.4509
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: mq0NRImB+gwTbStJ6R1sr1uZ4RmPJ+SY6qwVInLEC29oPOs0C63UBlMC4lG4wAQh0nCptdNz1UrRDyJhuzV2fg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB8552
+X-OriginatorOrg: intel.com
 
-On Thu, 31 Dec 2026 13:56:46 +0800
-kernel test robot <yi1.lai@intel.com> wrote:
+On Thu, Dec 31, 2026 at 11:49:22AM +0000, Harry Yoo wrote:
+> On Thu, Dec 31, 2026 at 01:13:58PM +0000, kernel test robot wrote:
+> > 
+> > Hello,
+> > 
+> > kernel test robot noticed "vmalloc_error:size#,vm_struct_allocation_failed,mode:#(GFP_KERNEL|__GFP_ZERO),nodemask=" on:
+> > 
+> > commit: feb662d9168b63e1d4c02671ec96005410c6f3ce ("slab: support for compiler-assisted type-based slab cache partitioning") https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
+> > 
+> > [test failed on linux-next/master 7fb701e686ca2395cb196a473617499557d0e56c]
+> > 
+> > in testcase: trinity
+> > version: 
+> > with following parameters:
+> > 
+> > 	runtime: 300s
+> > 	group: group-01
+> > 	nr_groups: 5
+> > 
+> > 
+> > config: i386-randconfig-2200-20261123
+> > compiler: gcc-14
+> 
+> typed-based slab cache partitioning is not supported by gcc.
+> so functional change here would be minimal.
+> 
+> the randconfig has CONFIG_KMALLOC_PARTITION_CACHES=y and
+> CONFIG_KMALLOC_PARTITION_RANDOM=y.
+> 
+> Which will turn off partitioned kmalloc caches before commit
+> feb662d9168b63e1.
 
-> Hello,
-> 
-> kernel test robot noticed "BUG:unable_to_handle_page_fault_for_address" on:
-> 
-> commit: a46023d5616ed3ed781e56ca93400eb9490e3646 ("tracing: Guard __DECLARE_TRACE() use of __DO_TRACE_CALL() with SRCU-fast") https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
-
-Looks like a bad bisect. I don't see anything that enables tracepoints here
-and this commit only touches code when tracepoints are enabled.
-
--- Steve
-
+Hi Harry, sorry for the false positive, the comparison of parent and 
+the bad commit is not based on consistent kconfigs as you mentioned.
+We will update the test bot to be aware of this situation to avoid
+reporting wrong info.
 
 > 
-> [test failed on linux-next/master 7fb701e686ca2395cb196a473617499557d0e56c]
+> > test machine: qemu-system-i386 -enable-kvm -cpu Haswell-noTSX,enforce,lm=off -smp 4 -m 4G
+> > 
+> > (please refer to attached dmesg/kmsg for entire log/backtrace)
+> > 
+> > 
+> > If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
+> > | Reported-by: kernel test robot <yi1.lai@intel.com>
+> > | Closes: https://lore.kernel.org/oe-lkp/20261231040651.6009c259-lkp@intel.com
+> > 
+> > 
+> > [ 49.343168][ T1] vmalloc_node_range for size 16384 failed: Address range restricted to 0xf7bfe000 - 0xff3fe000
+> > [ 49.347118][ T1] init: vmalloc error: size 8932, vm_struct allocation failed, mode:0xdc0(GFP_KERNEL|__GFP_ZERO), nodemask=(null)
 > 
-> in testcase: boot
+> vmalloc failed while there is plenty of low memory.
+> perhaps ran out of vmalloc address space on 32bit?
 > 
-> config: i386-randconfig-2101-20261115
-> compiler: clang-22
-> test machine: qemu-system-i386 -enable-kvm -cpu Icelake-Server-noTSX,enforce,lm=off -smp 4 -m 4G
+> I'm not really sure this is a slab issue.
+> Is this test flaky?
 > 
-> (please refer to attached dmesg/kmsg for entire log/backtrace)
+> > [ 49.356781][ T1] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 7.1.0-rc3-00001-gfeb662d9168b #1 PREEMPT
+> > [ 49.359324][ T1] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+> > [ 49.362006][ T1] Call Trace:
+> > [ 49.362836][ T1] dump_stack_lvl+0x32/0x64
+> > [ 49.364004][ T1] dump_stack+0xd/0x14
+> > [ 49.365103][ T1] warn_alloc+0x89/0xec
+> > [ 49.366160][ T1] __vmalloc_node_range_noprof+0x68/0xe0
+> > [ 49.367617][ T1] __vmalloc_node_noprof+0x45/0x50
 > 
+> [...]
 > 
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <yi1.lai@intel.com>
-> | Closes: https://lore.kernel.org/oe-lkp/20261231063859.2665cf72-lkp@intel.com
+> > [ 49.478084][ T80] [main] 566215 iterations. [F:486394 S:79818 HI:143797]
+> > [ 49.478096][ T80]
+> > [ 49.509141][ T1] Mem-Info:
+> > [ 49.511790][ T1] active_anon:2374 inactive_anon:19302 isolated_anon:0
+> > [ 49.511790][ T1] active_file:0 inactive_file:0 isolated_file:0
+> > [ 49.511790][ T1] unevictable:89077 dirty:0 writeback:0
+> > [ 49.511790][ T1] slab_reclaimable:13200 slab_unreclaimable:4886
+> > [ 49.511790][ T1] mapped:9132 shmem:5057 pagetables:273
+> > [ 49.511790][ T1] sec_pagetables:0 bounce:0
+> > [ 49.511790][ T1] kernel_misc_reclaimable:0
+> > [ 49.511790][ T1] free:603082 free_pcp:0 free_cma:0
+> > [ 49.511790][ T1] active_anon:2374 inactive_anon:19302 isolated_anon:0
+> > [ 49.511790][ T1] active_file:0 inactive_file:0 isolated_file:0
+> > [ 49.511790][ T1] unevictable:89077 dirty:0 writeback:0
+> > [ 49.511790][ T1] slab_reclaimable:13200 slab_unreclaimable:4886
+> > [ 49.511790][ T1] mapped:9132 shmem:5057 pagetables:273
+> > [ 49.511790][ T1] sec_pagetables:0 bounce:0
+> > [ 49.511790][ T1] kernel_misc_reclaimable:0
+> > [ 49.511790][ T1] free:603082 free_pcp:0 free_cma:0
+> > [ 49.511790][ T1] active_anon:2374 inactive_anon:19302 isolated_anon:0
+> > [ 49.511790][ T1] active_file:0 inactive_file:0 isolated_file:0
+> > [ 49.511790][ T1] unevictable:89077 dirty:0 writeback:0
+> > [ 49.511790][ T1] slab_reclaimable:13200 slab_unreclaimable:4886
+> > [ 49.511790][ T1] mapped:9132 shmem:5057 pagetables:273
+> > [ 49.511790][ T1] sec_pagetables:0 bounce:0
+> > [ 49.511790][ T1] kernel_misc_reclaimable:0
+> > [ 49.511790][ T1] free:603082 free_pcp:0 free_cma:0
+> > [ 49.540078][ T1] Node 0 active_anon:9496kB inactive_anon:77208kB active_file:0kB inactive_file:0kB unevictable:356308kB isolated(anon):0kB isolated(file):0kB mapped:36528kB dirty:0kB writeback:0kB shmem:20228kB kernel_stack:640kB pagetables:1092kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB gpu_active:0kB gpu_reclaim:0kB
+> > [ 49.559797][ T1] Normal free:725372kB boost:0kB min:3456kB low:4320kB high:5184kB reserved_highatomic:0KB free_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:8168kB writepending:0kB zspages:0kB present:904816kB managed:850976kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+> > [ 49.578804][ T1] lowmem_reserve[]: 0 17503 17503
+> > [ 49.583423][ T1] Normal: 174kB (UM) 58kB (UM) 516kB (UM) 432kB (M) 564kB (UME) 16128kB (UME) 13256kB (UME) 11512kB (UM) 131024kB (UM) 62048kB (UM) 168*4096kB (M) = 725372kB
+> > [ 49.610167][ T1] 94107 total pagecache pages
+> > [ 49.611470][ T1] 786302 pages RAM
+> > [ 49.612475][ T1] 560098 pages HighMem/MovableOnly
+> > [ 49.616779][ T1] 13460 pages reserved
+> > [ 49.617982][ T1] ptm ptm2: ldisc open failed (-12), clearing slot 2
+> > [ 49.626959][ T1] init: Failed to create pty - disabling logging for job
+> > [ 49.629022][ T1] init: Temporary process spawn error: Cannot allocate memory
+> > [ 49.646968][ T1] init: tty2 main process (1383) terminated with status 1
+> > [ 49.649001][ T1] init: tty2 main process ended, respawning
+> > [ 49.655606][ T1] init: tty6 main process (1386) terminated with status 1
+> > [ 49.660402][ T1] init: tty6 main process ended, respawning
+> > [ 50.484648][ T80] [main] 584268 iterations. [F:501901 S:82364 HI:148089]
 > 
+> -- 
+> Cheers,
+> Harry / Hyeonggon
 > 
-> [   10.626380][  T118] BUG: kernel NULL pointer dereference, address: 00000004
-> [   10.633859][  T118] #PF: supervisor read access in kernel mode
-> [   10.639504][  T118] #PF: error_code(0x0000) - not-present page
-> [   10.653041][  T118] *pde = 00000000
-> [   10.661615][  T118] Oops: Oops: 0000 [#1] SMP
-> [   10.667684][  T118] CPU: 0 UID: 0 PID: 118 Comm: sh Not tainted 6.19.0-rc7+ #1 PREEMPTLAZY
-> [   10.678302][  T118] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-> [   10.690304][  T118] EIP: do_int80_syscall_32+0x1a4/0x700
-> [   10.695842][  T118] Code: ff b8 00 00 00 50 83 c8 04 89 46 24 f7 c1 37 03 00 00 0f 84 f2 00 00 00 89 cf 64 a1 a0 9d 31 b3 85 c0 8b 5e 14 74 18 8b 45 00 <8b> 50 04 89 d9 e8 d2 f8 ff fe 64 c7 05 a0 9d 31 b3 00 00 00 00 e8
-> [   10.714153][  T118] EAX: 00000000 EBX: b1000dcd ECX: 00000002 EDX: 00000000
-> [   10.724701][  T118] ESI: f608bf50 EDI: 00000002 EBP: f608bfa4 ESP: f608bf50
-> [   10.730771][  T118] DS: 007b ES: 007b FS: 00d8 GS: 0033 SS: 0068 EFLAGS: 00010002
-> [   10.737089][  T118] CR0: 80050033 CR2: 00000004 CR3: 0566f000 CR4: 00350e90
-> [   10.747700][  T118] Call Trace:
-> [   10.753086][  T118]  ? do_user_addr_fault+0x1e8/0x540
-> [   10.761689][  T118]  ? entry_INT80_32+0x10d/0x10d
-> [   10.768327][  T118]  ? exc_page_fault+0x7c/0xc0
-> [   10.773643][  T118]  entry_INT80_32+0x10d/0x10d
-> [   10.778523][  T118] EIP: 0xa7f9f07f
-> [   10.782365][  T118] Code: 24 04 53 56 57 55 8b 01 85 c0 75 23 8b 44 24 18 8b 5c 24 1c 8b 4c 24 20 8b 54 24 24 8b 74 24 28 8b 7c 24 2c 8b 6c 24 30 cd 80 <5d> 5f 5e 5b c3 5d 5f 5e 5b e9 30 09 00 00 65 8b 15 04 00 00 00 8b
-> [   10.800556][  T118] EAX: 00000077 EBX: ffffffff ECX: afab5d54 EDX: 00000000
-> [   10.806530][  T118] ESI: 00000000 EDI: 00000000 EBP: 00000000 ESP: afab5c9c
-> [   10.815318][  T118] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 007b EFLAGS: 00000246
-> [   10.834245][  T118] Modules linked in:
-> [   10.847370][  T118] CR2: 0000000000000004
-> [   10.854341][  T118] ---[ end trace 0000000000000000 ]---
-> [   10.856138][  T118] EIP: do_int80_syscall_32+0x1a4/0x700
-> [   10.857930][  T118] Code: ff b8 00 00 00 50 83 c8 04 89 46 24 f7 c1 37 03 00 00 0f 84 f2 00 00 00 89 cf 64 a1 a0 9d 31 b3 85 c0 8b 5e 14 74 18 8b 45 00 <8b> 50 04 89 d9 e8 d2 f8 ff fe 64 c7 05 a0 9d 31 b3 00 00 00 00 e8
-> [   10.863847][  T118] EAX: 00000000 EBX: b1000dcd ECX: 00000002 EDX: 00000000
-> [   10.865983][  T118] ESI: f608bf50 EDI: 00000002 EBP: f608bfa4 ESP: f608bf50
-> [   10.868104][  T118] DS: 007b ES: 007b FS: 00d8 GS: 0033 SS: 0068 EFLAGS: 00010002
-> [   10.870420][  T118] CR0: 80050033 CR2: 00000004 CR3: 0566f000 CR4: 00350e90
-> [   10.872554][  T118] Kernel panic - not syncing: Fatal exception
-> [   10.874605][  T118] Kernel Offset: disabled
-> [   10.875910][  T118] Rebooting in 30 seconds..
-> 
-> 
-> The kernel config and materials to reproduce are available at:
-> https://download.01.org/0day-ci/archive/20261231/20261231063859.2665cf72-lkp@intel.com
-> 
-> 
-> --
-> 0-DAY CI Kernel Test Service
-> https://github.com/intel/lkp-tests/wiki
-
